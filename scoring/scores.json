@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "synthetic_distractor_tracking": {
+      "results": {
+        "DAM4SAM_T_synthetic": {
+          "quality": 0.7967507471952051,
+          "accuracy": 0.7967507471952051,
+          "robustness": 1.0,
+          "param_count_M": 39.0
+        },
+        "SAM2p1_T_no_DRM": {
+          "quality": 0.7481039180681811,
+          "accuracy": 0.7910939480531005,
+          "robustness": 0.9444444444444445,
+          "param_count_M": 39.0
+        }
+      }
+    }
+  }
+}
