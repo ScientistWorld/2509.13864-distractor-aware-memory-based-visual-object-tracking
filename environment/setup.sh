@@ -23,7 +23,7 @@ fi
 uv pip install --system \
     hydra-core==1.3.2 \
     iopath==0.1.10 \
-    numpy==1.26.4 \
+    numpy==2.1.2 \
     opencv-python-headless==4.10.0.84 \
     pillow==11.0.0 \
     scipy==1.14.1 \

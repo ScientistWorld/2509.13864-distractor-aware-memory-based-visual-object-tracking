@@ -10,7 +10,8 @@
 
 ## Results
 
-- No completed compute-node results yet. The next submitted job runs the smoke-test reproduction and writes `scoring/scores.json`.
+- Job `7252e2c9-f0c` reached DAM4SAM tracker initialization but failed before the first prediction because setup downgraded NumPy from the PyTorch base image's 2.1.2 build to 1.26.4. PyTorch then raised `TypeError: expected np.ndarray (got numpy.ndarray)` in `torch.from_numpy`.
+- No reproduced scores yet. The next job keeps NumPy 2.1.2 to match the PyTorch container ABI.
 
 ## Remaining
 
@@ -21,6 +22,7 @@
 ## Issues
 
 - The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.
+- Fixed after job `7252e2c9-f0c`: the container setup now pins `numpy==2.1.2`, matching the PyTorch 2.5.1 CUDA base image.
 
 ## Deviations from Paper
 
