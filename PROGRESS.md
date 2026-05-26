@@ -27,6 +27,7 @@
 
 ## Issues
 
+- Job `aaa52d31-d99` failed before tracker initialization because the gitignored SAM2.1-Tiny checkpoint was missing from `method/DAM4SAM/checkpoints/` on the submitted workspace. Fixed by running `scripts/download.sh` on the internet-enabled node and adding a preflight check in `scripts/run.sh`.
 - Continuing-agent audit found that `scoring/scores.json` existed but the corresponding `method/runs/synthetic_suite` run artifacts were absent, so `scripts/evaluate.sh` could not be rerun standalone from saved outputs. The next submitted job regenerates those artifacts through `scripts/reproduce.sh`.
 - Continuing-agent audit found that `eval/evaluate_masks.py` was too tightly keyed to DAM4SAM-specific `variant` names. Fixed by making `run.json` carry a general `method_name` and making the evaluator fall back to legacy variant names only for old artifacts.
 - The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.

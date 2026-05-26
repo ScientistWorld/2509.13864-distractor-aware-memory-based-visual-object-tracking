@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Audit fixed evaluator generality and scoring docs. Run scripts/reproduce.sh and validate.py --compare to regenerate missing method/runs artifacts under the new method_name manifest format and restore core_claim_plus evidence."
+notes: "Previous job failed because the SAM2.1-Tiny checkpoint was absent. Downloaded the checkpoint on the login node and added a preflight check; rerun scripts/reproduce.sh and validate.py --compare to regenerate run artifacts and scores."
