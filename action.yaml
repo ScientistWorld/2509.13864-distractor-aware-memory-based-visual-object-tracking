@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Packaged SAM2 tiny checkpoint fetch under data/downloads and pointed the tracker path at it."
+notes: "Regenerate the scaled DAM4SAM synthetic suite end-to-end with the portable checkpoint path, then rerun full/train/test evaluators and validate scores."
