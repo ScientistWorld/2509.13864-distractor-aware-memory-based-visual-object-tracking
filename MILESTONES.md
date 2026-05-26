@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-26 19:15] - core_claim_plus
+- Completed final verification of the packaged research gym.
+- Confirmed the scorer, download URL, method/evaluation separation, and train/test slice wiring are suitable for future scientist agents.
+- Clarified the reference description so the Table 13 paper values are not confused with a direct full-benchmark rerun.
+
 ### [2026-05-26 19:10] - core_claim_plus
 - Re-audited the packaged reproduction after handoff.
 - Confirmed `python validate.py --compare` passes with method/eval separation intact.

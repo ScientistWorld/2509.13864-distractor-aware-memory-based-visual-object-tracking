@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_distractor_tracking": {
-      "description": "Scaled single-object distractor tracking suite. Paper reference values are the DiDi tiny-model comparison from Table 13; reproduced scores are computed on local synthetic distractor scenarios with the same metrics and should be interpreted as scaled evidence, not a direct DiDi benchmark match.",
+      "description": "Scaled single-object distractor tracking suite. Paper reference values are the DiDi tiny-model comparison from Table 13: SAM2p1_T_no_DRM is aligned to the tiny SAM2.1/SAM-T row for a resource-matched no-DRM gym ablation, and DAM4SAM_T_synthetic is aligned to the D4S-T row. Reproduced scores are computed on local synthetic distractor scenarios with the same metric family and should be interpreted as scaled evidence, not a direct DiDi benchmark match.",
       "weight": 1.0,
       "primary_metric": "quality",
       "metrics": {
