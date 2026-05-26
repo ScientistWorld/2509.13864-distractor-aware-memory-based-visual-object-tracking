@@ -40,13 +40,41 @@ The paper reports VOTS-style tracking metrics:
 - `robustness`: fraction of frames with nonzero overlap.
 - `param_count_M`: model parameter count in millions, included as a constraint because the method is intended to improve tracking without training a larger model.
 
-The current executable benchmark uses deterministic synthetic distractor scenarios for a scaled reproduction. It scores the proposed tracker and a no-distractor-memory ablation with the same mask-overlap metrics through `scripts/evaluate.sh`.
+The current executable benchmark uses deterministic synthetic distractor scenarios for a scaled reproduction. It scores submitted run artifacts with the same mask-overlap metrics through `scripts/evaluate.sh`.
+
+---
+
+# Reproduction Log
+
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-26 05:50] - method_runs
+- Vendored the authors' DAM4SAM implementation and configured the SAM2.1-Tiny checkpoint.
+- Ran the tracker end-to-end on a deterministic synthetic distractor sequence.
+
+### [2026-05-26 05:51] - core_claim
+- Compared DAM4SAM against a no-DRM ablation on the synthetic distractor fixture.
+- DAM4SAM improved quality and robustness with the same parameter count.
+
+### [2026-05-26 05:52] - core_claim_plus
+- Expanded the scaled benchmark to crossing, occlusion, and scale-change distractor scenarios.
+- DAM4SAM averaged quality 0.797 and robustness 1.000 versus no-DRM quality 0.748 and robustness 0.944, with both at 39M parameters.
+
+### [2026-05-26 17:40] - core_claim_plus
+- Continuing audit fixed evaluator generality and regenerated all run artifacts in job `16fb20a9-c06`.
+- `scripts/reproduce.sh` and `python validate.py --compare` completed successfully inside the compute container.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+**Current: core_claim_plus**
