@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Job `7252e2c9-f0c` built the container and entered DAM4SAM initialization, but failed on a NumPy/PyTorch ABI mismatch before completing a run.
 - Updated `environment/setup.sh` to keep NumPy aligned with the PyTorch 2.5.1 CUDA base image.
 
+### [2026-05-26 05:55] - core_claim
+- Job `2b2e13c5-284` ran the upstream DAM4SAM SAM2.1-Tiny tracker and the no-DRM ablation end to end on the synthetic distractor fixture.
+- DAM4SAM improved quality from 0.645 to 0.793 and robustness from 0.833 to 1.000 at the same 39M parameter scale.
+- The evaluator validated successfully and wrote `scoring/scores.json`.
+
 ## Stop Justification
-- Not stopped. A GPU smoke-test job is being submitted before claiming `method_runs`.
+- Not stopped. Submitting a multi-scenario synthetic suite to expand beyond the minimum core-claim reproduction.

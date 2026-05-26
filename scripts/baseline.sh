@@ -17,14 +17,19 @@ set -euo pipefail
 
 cd /home/user
 
-python data/generate_synthetic_distractor.py \
-    --output data/synthetic_distractor \
-    --frames 18 \
-    --width 192 \
-    --height 128
+SCENARIOS=(crossing occlusion scale)
 
-python method/run_tracker.py \
-    --sequence data/synthetic_distractor/manifest.json \
-    --output method/runs/synthetic_distractor/no_drm \
-    --tracker-name sam21pp-T \
-    --variant no_drm
+for scenario in "${SCENARIOS[@]}"; do
+    python data/generate_synthetic_distractor.py \
+        --output "data/synthetic_distractor/${scenario}" \
+        --frames 18 \
+        --width 192 \
+        --height 128 \
+        --scenario "$scenario"
+
+    python method/run_tracker.py \
+        --sequence "data/synthetic_distractor/${scenario}/manifest.json" \
+        --output "method/runs/synthetic_suite/${scenario}/no_drm" \
+        --tracker-name sam21pp-T \
+        --variant no_drm
+done

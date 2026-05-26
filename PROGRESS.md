@@ -11,18 +11,22 @@
 ## Results
 
 - Job `7252e2c9-f0c` reached DAM4SAM tracker initialization but failed before the first prediction because setup downgraded NumPy from the PyTorch base image's 2.1.2 build to 1.26.4. PyTorch then raised `TypeError: expected np.ndarray (got numpy.ndarray)` in `torch.from_numpy`.
-- No reproduced scores yet. The next job keeps NumPy 2.1.2 to match the PyTorch container ABI.
+- Job `2b2e13c5-284` completed successfully:
+  - no-DRM ablation: quality 0.645, accuracy 0.774, robustness 0.833, 39M parameters
+  - DAM4SAM: quality 0.793, accuracy 0.793, robustness 1.000, 39M parameters
+- This supports the core claim on the current scaled fixture: distractor-aware memory improves robustness and quality without increasing parameter count.
 
 ## Remaining
 
 - Confirm the DAM4SAM tracker executes end-to-end inside the compute container.
-- Inspect reproduced metrics against the no-DRM ablation.
-- If the smoke test succeeds, expand toward `core_claim` with a more realistic DiDi subset or additional distractor settings.
+- Run the expanded three-scenario synthetic suite.
+- If the expanded suite holds, consider a DiDi subset or additional benchmark-style sequences.
 
 ## Issues
 
 - The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.
 - Fixed after job `7252e2c9-f0c`: the container setup now pins `numpy==2.1.2`, matching the PyTorch 2.5.1 CUDA base image.
+- Job `2b2e13c5-284` emitted SAM2 extension warnings for `_C.so`; SAM2 falls back without mask-hole postprocessing and the run completes. This should be revisited before larger benchmark claims, but it does not block the current smoke-test evidence.
 
 ## Deviations from Paper
 

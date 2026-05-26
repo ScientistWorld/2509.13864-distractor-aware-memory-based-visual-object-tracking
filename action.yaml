@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry DAM4SAM-T smoke test after fixing the PyTorch/NumPy ABI mismatch; run DAM4SAM and no-DRM ablation, write scores.json, and validate."
+milestone: core_claim
+notes: "Run expanded three-scenario synthetic distractor suite now that the core claim is reproduced on one fixture; average DAM4SAM and no-DRM metrics and validate scores."

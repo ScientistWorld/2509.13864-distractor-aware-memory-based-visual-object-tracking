@@ -28,10 +28,9 @@ mkdir -p scoring
 
 RUNS=("$@")
 if [ "${#RUNS[@]}" -eq 0 ]; then
-    RUNS=(
-        "method/runs/synthetic_distractor/no_drm"
-        "method/runs/synthetic_distractor/dam4sam"
-    )
+    if [ -d method/runs/synthetic_suite ]; then
+        mapfile -t RUNS < <(find method/runs/synthetic_suite -mindepth 2 -maxdepth 2 -type d | sort)
+    fi
 fi
 
 EXISTING=()

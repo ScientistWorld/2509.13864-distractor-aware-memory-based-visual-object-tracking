@@ -41,7 +41,40 @@ def make_frame(width: int, height: int, target: np.ndarray, distractor: np.ndarr
     return pil
 
 
-def generate(root: Path, frames: int = 18, width: int = 256, height: int = 192) -> None:
+def centers_for_scenario(scenario: str, i: int, frames: int) -> tuple[float, float, float, float, int, int]:
+    t = i / max(frames - 1, 1)
+    if scenario == "crossing":
+        return (
+            54 + 128 * t,
+            90 + 16 * np.sin(2 * np.pi * t),
+            170 - 46 * np.sin(np.pi * t),
+            95 + 6 * np.cos(2 * np.pi * t),
+            22,
+            16,
+        )
+    if scenario == "occlusion":
+        return (
+            48 + 142 * t,
+            88,
+            122 + 10 * np.sin(2 * np.pi * t),
+            88,
+            20,
+            15,
+        )
+    if scenario == "scale":
+        scale = 1.0 + 0.35 * np.sin(np.pi * t)
+        return (
+            52 + 130 * t,
+            72 + 28 * t,
+            155 - 70 * t,
+            106 - 18 * t,
+            int(round(20 * scale)),
+            int(round(15 * scale)),
+        )
+    raise ValueError(f"Unknown scenario: {scenario}")
+
+
+def generate(root: Path, frames: int = 18, width: int = 256, height: int = 192, scenario: str = "crossing") -> None:
     image_dir = root / "images"
     mask_dir = root / "masks"
     image_dir.mkdir(parents=True, exist_ok=True)
@@ -49,7 +82,8 @@ def generate(root: Path, frames: int = 18, width: int = 256, height: int = 192) 
 
     manifest = {
         "name": "synthetic_distractor",
-        "description": "One target ellipse crosses a visually similar distractor with partial occlusion.",
+        "scenario": scenario,
+        "description": "A target ellipse is tracked near a visually similar distractor.",
         "frames": frames,
         "image_dir": "images",
         "mask_dir": "masks",
@@ -59,13 +93,9 @@ def generate(root: Path, frames: int = 18, width: int = 256, height: int = 192) 
     }
 
     for i in range(frames):
-        t = i / max(frames - 1, 1)
-        tx = 54 + 128 * t
-        ty = 90 + 16 * np.sin(2 * np.pi * t)
-        dx = 170 - 46 * np.sin(np.pi * t)
-        dy = 95 + 6 * np.cos(2 * np.pi * t)
-        target = ellipse_mask(width, height, tx, ty, 22, 16)
-        distractor = ellipse_mask(width, height, dx, dy, 23, 17)
+        tx, ty, dx, dy, rx, ry = centers_for_scenario(scenario, i, frames)
+        target = ellipse_mask(width, height, tx, ty, rx, ry)
+        distractor = ellipse_mask(width, height, dx, dy, rx + 1, ry + 1)
 
         image = make_frame(width, height, target, distractor, i)
         # Draw target last only where visible; the ground truth remains the full
@@ -82,8 +112,9 @@ def main() -> None:
     parser.add_argument("--frames", type=int, default=18)
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=192)
+    parser.add_argument("--scenario", choices=["crossing", "occlusion", "scale"], default="crossing")
     args = parser.parse_args()
-    generate(Path(args.output), frames=args.frames, width=args.width, height=args.height)
+    generate(Path(args.output), frames=args.frames, width=args.width, height=args.height, scenario=args.scenario)
 
 
 if __name__ == "__main__":

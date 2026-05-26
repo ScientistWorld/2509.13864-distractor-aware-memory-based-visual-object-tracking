@@ -61,10 +61,18 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
-    results = {}
+    grouped: dict[str, list[dict[str, float]]] = {}
     for run in args.runs:
         method, metrics = evaluate_run(Path(run))
-        results[method] = metrics
+        grouped.setdefault(method, []).append(metrics)
+
+    results = {}
+    for method, metric_list in grouped.items():
+        keys = metric_list[0].keys()
+        results[method] = {
+            key: float(np.mean([metrics[key] for metrics in metric_list]))
+            for key in keys
+        }
 
     scores = {"experiments": {"synthetic_distractor_tracking": {"results": results}}}
     output = Path(args.output)
