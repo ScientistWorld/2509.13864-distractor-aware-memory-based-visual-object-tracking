@@ -77,4 +77,7 @@ The current executable benchmark uses deterministic synthetic distractor scenari
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.

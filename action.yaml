@@ -1,5 +1,8 @@
-action: done
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Job 16fb20a9-c06 successfully reran scripts/reproduce.sh and python validate.py --compare inside the compute container. DAM4SAM improves quality 0.797 vs 0.748 and robustness 1.000 vs 0.944 over the no-DRM ablation at fixed 39M parameters on the three-scenario synthetic distractor suite."
+milestone: core_claim
+notes: ""
