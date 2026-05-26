@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: run upstream DAM4SAM-T and no-DRM ablation on the synthetic distractor sequence, write scores.json, and validate against reference schema."
+notes: "Retry DAM4SAM-T smoke test after fixing the PyTorch/NumPy ABI mismatch; run DAM4SAM and no-DRM ablation, write scores.json, and validate."
