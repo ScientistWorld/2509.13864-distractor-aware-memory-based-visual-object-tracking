@@ -36,7 +36,7 @@ def determine_tracker(tracker_name):
         checkpoint = os.path.join(path_, "../checkpoints/sam2.1_hiera_small.pt")
         model_cfg = "sam21pp_hiera_s.yaml"
     elif tracker_name == "sam21pp-T":
-        checkpoint = os.path.join(path_, "../checkpoints/sam2.1_hiera_tiny.pt")
+        checkpoint = os.path.join(path_, "../../../data/downloads/sam2/sam2.1_hiera_tiny.pt")
         model_cfg = "sam21pp_hiera_t.yaml"
     elif tracker_name == "sam2pp-L":
         checkpoint = os.path.join(path_, "../sam2_hiera_large.pt")

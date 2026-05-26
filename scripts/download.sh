@@ -19,9 +19,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-mkdir -p method/DAM4SAM/checkpoints
+mkdir -p data/downloads/sam2
 
-CKPT=method/DAM4SAM/checkpoints/sam2.1_hiera_tiny.pt
+CKPT=data/downloads/sam2/sam2.1_hiera_tiny.pt
 if [ ! -e "$CKPT" ]; then
     wget -O "$CKPT" \
         https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt
