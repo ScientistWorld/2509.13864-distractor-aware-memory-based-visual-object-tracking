@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Scaled DAM4SAM reproduction is packaged and validated. The upstream DAM4SAM tracker runs on a three-scenario synthetic distractor suite, improves quality and robustness over the no-DRM ablation at fixed SAM2.1-Tiny parameter count, and evaluation is method-independent."
