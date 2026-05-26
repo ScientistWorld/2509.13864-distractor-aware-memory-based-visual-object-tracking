@@ -15,18 +15,22 @@
   - no-DRM ablation: quality 0.645, accuracy 0.774, robustness 0.833, 39M parameters
   - DAM4SAM: quality 0.793, accuracy 0.793, robustness 1.000, 39M parameters
 - This supports the core claim on the current scaled fixture: distractor-aware memory improves robustness and quality without increasing parameter count.
+- Job `f25e7a5d-3d2` completed the expanded three-scenario suite:
+  - no-DRM ablation: quality 0.748, accuracy 0.791, robustness 0.944, 39M parameters
+  - DAM4SAM: quality 0.797, accuracy 0.797, robustness 1.000, 39M parameters
+- This supports `core_claim_plus` on crossing, occlusion, and scale-change distractor scenarios.
 
 ## Remaining
 
 - Confirm the DAM4SAM tracker executes end-to-end inside the compute container.
-- Run the expanded three-scenario synthetic suite.
-- If the expanded suite holds, consider a DiDi subset or additional benchmark-style sequences.
+- Higher milestones would require downloading and evaluating on a real DiDi/VOTS subset or reproducing more paper tables.
 
 ## Issues
 
 - The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.
 - Fixed after job `7252e2c9-f0c`: the container setup now pins `numpy==2.1.2`, matching the PyTorch 2.5.1 CUDA base image.
 - Job `2b2e13c5-284` emitted SAM2 extension warnings for `_C.so`; SAM2 falls back without mask-hole postprocessing and the run completes. This should be revisited before larger benchmark claims, but it does not block the current smoke-test evidence.
+- The job result for `f25e7a5d-3d2` updated artifacts and scores, but stdout/stderr files were not present under the local `jobs/f25e7a5d-3d2` directory when inspected. Validation and scores were checked from workspace artifacts.
 
 ## Deviations from Paper
 

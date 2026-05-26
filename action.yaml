@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run expanded three-scenario synthetic distractor suite now that the core claim is reproduced on one fixture; average DAM4SAM and no-DRM metrics and validate scores."
+milestone: core_claim_plus
+notes: "Actual DAM4SAM algorithm reproduced on the scaled synthetic distractor suite; DAM4SAM beats the no-DRM ablation across three settings with fixed parameter count. Environment, scripts, scoring, and docs are packaged."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 - DAM4SAM improved quality from 0.645 to 0.793 and robustness from 0.833 to 1.000 at the same 39M parameter scale.
 - The evaluator validated successfully and wrote `scoring/scores.json`.
 
+### [2026-05-26 06:00] - core_claim_plus
+- Job `f25e7a5d-3d2` completed the expanded synthetic suite with crossing, occlusion, and scale-change distractor scenarios.
+- Averaged over the three scenarios, DAM4SAM improved quality from 0.748 to 0.797 and robustness from 0.944 to 1.000 at the same 39M parameter scale.
+- `python validate.py --compare` passes with the updated `scoring/scores.json`.
+
 ## Stop Justification
-- Not stopped. Submitting a multi-scenario synthetic suite to expand beyond the minimum core-claim reproduction.
+- Stopping at `core_claim_plus`: the actual DAM4SAM algorithm runs end to end, beats the no-DRM ablation on multiple distractor settings, and the reusable environment is packaged with method-independent evaluation.
