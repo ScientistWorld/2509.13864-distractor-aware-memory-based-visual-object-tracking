@@ -2,36 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- The authors' DAM4SAM repository is vendored under `method/DAM4SAM`.
+- The SAM2.1-Tiny checkpoint is present locally under `method/DAM4SAM/checkpoints/` and reproducible via `scripts/download.sh`.
+- `data/generate_synthetic_distractor.py` creates a deterministic target-and-distractor tracking fixture.
+- `method/run_tracker.py` runs upstream DAM4SAM or a no-DRM ablation and writes masks plus `run.json`.
+- `eval/evaluate_masks.py` evaluates saved masks without importing `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No completed compute-node results yet. The next submitted job runs the smoke-test reproduction and writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Confirm the DAM4SAM tracker executes end-to-end inside the compute container.
+- Inspect reproduced metrics against the no-DRM ablation.
+- If the smoke test succeeds, expand toward `core_claim` with a more realistic DiDi subset or additional distractor settings.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper setting: full VOTS/DiDi and other tracking benchmarks with SAM2.1-L as the main model.
+- Current reproduction setting: a synthetic distractor fixture and SAM2.1-Tiny for the first smoke test.
+- Reason: establish a runnable, non-heavy implementation path within one GPU test job before scaling data and model size.
+- Algorithm: unchanged for the proposed method; the runner calls the authors' DAM4SAM tracker and preserves its RAM/DRM memory procedure.

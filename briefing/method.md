@@ -1,15 +1,12 @@
-# Paper's Method
+# Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
+DAM4SAM is a training-free modification of SAM2/SAM2.1 video tracking memory. The model weights remain frozen.
 
-## Key Contribution
+The tracker keeps two memory banks:
 
-<!-- What is the paper's main contribution? -->
+- Recent Appearance Memory (RAM): a short FIFO memory of recent target appearances, updated periodically.
+- Distractor-Resolving Memory (DRM): a separate memory containing the initialization frame and selected anchor frames where a likely distractor is detected.
 
-## Approach
+At each frame, SAM2 proposes multiple masks. DAM4SAM compares the selected mask with alternative mask hypotheses to detect potential distractor divergence. If the prediction is reliable, based on predicted IoU and recent mask area consistency, the frame can be added as a DRM anchor. Future tracking uses the additional DRM memory to reduce identity switches under distractors.
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+This reproduction vendors the authors' public implementation in `method/DAM4SAM` and runs the tiny SAM2.1 configuration on a scaled fixture.

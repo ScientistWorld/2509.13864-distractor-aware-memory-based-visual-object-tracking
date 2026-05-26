@@ -1,0 +1,31 @@
+{
+  "experiments": {
+    "synthetic_distractor_tracking": {
+      "description": "Scaled single-object distractor tracking fixture. Reference values use the paper's DiDi tiny-model comparison from Table 13 as the target scale; reproduced scores are computed on the local synthetic fixture.",
+      "weight": 1.0,
+      "primary_metric": "quality",
+      "metrics": {
+        "quality": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "robustness": {"higher_is_better": true, "coefficient": 0.8},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "SAM2p1_T_no_DRM": {
+          "type": "baseline",
+          "quality": 0.600,
+          "accuracy": 0.697,
+          "robustness": 0.848,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_T_synthetic": {
+          "type": "proposed",
+          "quality": 0.642,
+          "accuracy": 0.695,
+          "robustness": 0.907,
+          "param_count_M": 39.0
+        }
+      }
+    }
+  }
+}

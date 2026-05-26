@@ -13,8 +13,18 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+python data/generate_synthetic_distractor.py \
+    --output data/synthetic_distractor \
+    --frames 18 \
+    --width 192 \
+    --height 128
+
+python method/run_tracker.py \
+    --sequence data/synthetic_distractor/manifest.json \
+    --output method/runs/synthetic_distractor/no_drm \
+    --tracker-name sam21pp-T \
+    --variant no_drm

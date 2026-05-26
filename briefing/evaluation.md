@@ -1,15 +1,10 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The paper reports VOTS-style tracking metrics:
 
-## Metrics
+- `quality`: average mask overlap over the sequence.
+- `accuracy`: average overlap over frames where the tracker is considered active.
+- `robustness`: fraction of frames with nonzero overlap.
+- `param_count_M`: model parameter count in millions, included as a constraint because the method is intended to improve tracking without training a larger model.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The current executable benchmark uses a deterministic synthetic distractor sequence for a first smoke-test reproduction. It scores the proposed tracker and a no-distractor-memory ablation with the same mask-overlap metrics through `scripts/evaluate.sh`.

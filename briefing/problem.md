@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+The task is single-object visual object tracking in video. The tracker receives the first video frame and an initial target mask, then must predict the target mask in every later frame.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The hard cases emphasized by this paper are distractor-heavy sequences where objects with similar appearance enter the scene, overlap the target, or cause identity switches. A successful method should keep following the initialized object, not merely segment the most salient similar object.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The reusable evaluation interface expects each run to write one binary mask per frame plus a small `run.json` manifest. Evaluation code reads those artifacts and compares the masks to ground-truth masks without importing method code.

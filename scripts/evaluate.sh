@@ -20,11 +20,30 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+RUNS=("$@")
+if [ "${#RUNS[@]}" -eq 0 ]; then
+    RUNS=(
+        "method/runs/synthetic_distractor/no_drm"
+        "method/runs/synthetic_distractor/dam4sam"
+    )
+fi
+
+EXISTING=()
+for run_dir in "${RUNS[@]}"; do
+    if [ -e "$run_dir/run.json" ]; then
+        EXISTING+=("$run_dir")
+    fi
+done
+
+if [ "${#EXISTING[@]}" -eq 0 ]; then
+    echo "No completed run directories found." >&2
+    exit 1
+fi
+
+python eval/evaluate_masks.py --runs "${EXISTING[@]}" --output scoring/scores.json
