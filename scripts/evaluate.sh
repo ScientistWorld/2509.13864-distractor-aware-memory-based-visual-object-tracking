@@ -28,8 +28,9 @@ mkdir -p scoring
 
 RUNS=("$@")
 if [ "${#RUNS[@]}" -eq 0 ]; then
-    if [ -d method/runs/synthetic_suite ]; then
-        mapfile -t RUNS < <(find method/runs/synthetic_suite -mindepth 2 -maxdepth 2 -type d | sort)
+    RUN_ROOT="${RUN_ROOT:-method/runs/synthetic_suite}"
+    if [ -d "$RUN_ROOT" ]; then
+        mapfile -t RUNS < <(find "$RUN_ROOT" -mindepth 1 -maxdepth 3 -type f -name run.json -printf '%h\n' | sort -u)
     fi
 fi
 

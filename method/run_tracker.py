@@ -30,6 +30,7 @@ def main() -> None:
     parser.add_argument("--output", required=True)
     parser.add_argument("--tracker-name", default="sam21pp-T")
     parser.add_argument("--variant", choices=["dam4sam", "no_drm"], default="dam4sam")
+    parser.add_argument("--method-name", default=None)
     args = parser.parse_args()
 
     repo = Path("/home/user/method/DAM4SAM")
@@ -72,6 +73,10 @@ def main() -> None:
     run_manifest = {
         "sequence": str(sequence_path),
         "variant": args.variant,
+        "method_name": args.method_name or {
+            "dam4sam": "DAM4SAM_T_synthetic",
+            "no_drm": "SAM2p1_T_no_DRM",
+        }[args.variant],
         "tracker_name": args.tracker_name,
         "pred_mask_dir": "pred_masks",
         "frames": manifest["frames"],

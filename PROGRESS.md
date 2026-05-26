@@ -27,6 +27,8 @@
 
 ## Issues
 
+- Continuing-agent audit found that `scoring/scores.json` existed but the corresponding `method/runs/synthetic_suite` run artifacts were absent, so `scripts/evaluate.sh` could not be rerun standalone from saved outputs. The next submitted job regenerates those artifacts through `scripts/reproduce.sh`.
+- Continuing-agent audit found that `eval/evaluate_masks.py` was too tightly keyed to DAM4SAM-specific `variant` names. Fixed by making `run.json` carry a general `method_name` and making the evaluator fall back to legacy variant names only for old artifacts.
 - The full DiDi benchmark archive is approximately 26 GiB, so the first job uses a lightweight deterministic fixture to validate the method and environment before downloading/running larger data.
 - Fixed after job `7252e2c9-f0c`: the container setup now pins `numpy==2.1.2`, matching the PyTorch 2.5.1 CUDA base image.
 - Job `2b2e13c5-284` emitted SAM2 extension warnings for `_C.so`; SAM2 falls back without mask-hole postprocessing and the run completes. This should be revisited before larger benchmark claims, but it does not block the current smoke-test evidence.

@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_distractor_tracking": {
-      "description": "Scaled single-object distractor tracking suite. Reference values use the paper's DiDi tiny-model comparison from Table 13 as the target scale; reproduced scores are computed on local synthetic distractor scenarios.",
+      "description": "Scaled single-object distractor tracking suite. Paper reference values are the DiDi tiny-model comparison from Table 13; reproduced scores are computed on local synthetic distractor scenarios with the same metrics and should be interpreted as scaled evidence, not a direct DiDi benchmark match.",
       "weight": 1.0,
       "primary_metric": "quality",
       "metrics": {

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 
-METHOD_NAME = {
+LEGACY_METHOD_NAME = {
     "dam4sam": "DAM4SAM_T_synthetic",
     "no_drm": "SAM2p1_T_no_DRM",
 }
@@ -32,6 +32,7 @@ def iou(pred: np.ndarray, gt: np.ndarray) -> float:
 
 def evaluate_run(run_dir: Path) -> tuple[str, dict[str, float]]:
     run = json.loads((run_dir / "run.json").read_text())
+    method_name = run.get("method_name") or LEGACY_METHOD_NAME.get(run.get("variant")) or run_dir.name
     sequence = Path(run["sequence"])
     manifest = json.loads(sequence.read_text())
     seq_root = sequence.parent
@@ -47,11 +48,11 @@ def evaluate_run(run_dir: Path) -> tuple[str, dict[str, float]]:
     accuracy = float(arr[tracked].mean()) if tracked.any() else 0.0
     robustness = float(tracked.mean())
     quality = float(arr.mean())
-    return METHOD_NAME[run["variant"]], {
+    return method_name, {
         "quality": quality,
         "accuracy": accuracy,
         "robustness": robustness,
-        "param_count_M": PARAM_COUNT_M,
+        "param_count_M": float(run.get("param_count_M", PARAM_COUNT_M)),
     }
 
 
