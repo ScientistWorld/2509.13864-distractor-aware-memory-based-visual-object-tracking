@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-05-26 17:47] - core_claim
+- Second audit found evaluator trust issues: `run.json` could choose an arbitrary ground-truth manifest and could under-report parameter count.
+- Hardened `eval/evaluate_masks.py` to accept only the fixed `crossing`, `occlusion`, and `scale` benchmark manifests, require SAM2.1-Tiny tracker metadata, ignore method-reported parameter counts, and require all three scenarios per scored method.
+- Submitted a CPU validation job to rerun `scripts/evaluate.sh` and `python validate.py --compare` inside the packaged environment before restoring `core_claim_plus`.
 
 ### [2026-05-26 17:45] - core_claim_plus
 - Audited the existing continuation workspace and restored `core_claim_plus`.
