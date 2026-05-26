@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Odd/even frame split over 3 synthetic distractor scenarios; 14 train metric values and 14 test metric values populated. DAM4SAM test quality is 0.7967 vs train 0.8260; baseline test quality is 0.7253 vs train 0.7881. No nulls; method sets and metric keys match; param_count_M is constant as the tiny-model constraint."
+notes: "Packaged SAM2 tiny checkpoint fetch under data/downloads and pointed the tracker path at it."

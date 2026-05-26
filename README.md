@@ -196,6 +196,37 @@ The current executable benchmark uses deterministic synthetic distractor scenari
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 2m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-26 17:49] - core_claim_plus
+- CPU test job `bc08f143-cac` completed successfully with the hardened evaluator.
+- The job reran `scripts/evaluate.sh` inside the container and then `python validate.py --compare`; all scoring and structure checks passed.
+- Restored `core_claim_plus`: DAM4SAM_T_synthetic remains better than the no-DRM ablation on the fixed three-scenario synthetic suite while preserving the 39M SAM2.1-Tiny parameter constraint.
+
+### [2026-05-26 17:47] - core_claim
+- Second audit found evaluator trust issues: `run.json` could choose an arbitrary ground-truth manifest and could under-report parameter count.
+- Hardened `eval/evaluate_masks.py` to accept only the fixed `crossing`, `occlusion`, and `scale` benchmark manifests, require SAM2.1-Tiny tracker metadata, ignore method-reported parameter counts, and require all three scenarios per scored method.
+- Submitted a CPU validation job to rerun `scripts/evaluate.sh` and `python validate.py --compare` inside the packaged environment before restoring `core_claim_plus`.
+
+### [2026-05-26 17:45] - core_claim_plus
+- Audited the existing continuation workspace and restored `core_claim_plus`.
+- Confirmed the method code runs the vendored DAM4SAM tracker with its RAM/DRM memory procedure, not a surrogate predictor.
+- Confirmed the evaluator reads saved mask artifacts from `method/runs/synthetic_suite` without importing or rerunning code from `method/`.
+- Re-ran `python validate.py --compare`; reproduced scores remain plausible and show DAM4SAM_T_synthetic quality 0.797 / robustness 1.000 versus no-DRM quality 0.748 / robustness 0.944 at fixed 39M parameter count.
+
+### [2026-05-26 17:42] - core_claim_plus
+- Verified the packaged reproduction with `python validate.py --compare`.
+- Confirmed saved scores for the three-scenario synthetic distractor suite: DAM4SAM_T_synthetic quality 0.797 / robustness 1.000 versus no-DRM quality 0.748 / robustness 0.944, at the same 39M-parameter SAM2.1-Tiny scale.
+- Confirmed the canonical DiDi dataset URL is live and redirects to Zenodo `didi.zip` (26.2 GiB), leaving full-DiDi evaluation as the next expansion rather than a blocker for the scaled core claim.
+
+</details>
+
 
 ---
 
