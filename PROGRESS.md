@@ -10,6 +10,10 @@
 
 ## Results
 
+- CPU validation job `bc08f143-cac` completed successfully after evaluator hardening. It reran `scripts/evaluate.sh` in the container and `python validate.py --compare` passed with the same reproduced metrics:
+  - no-DRM ablation: quality 0.748, accuracy 0.791, robustness 0.944, 39M parameters
+  - DAM4SAM: quality 0.797, accuracy 0.797, robustness 1.000, 39M parameters
+- The hardened evaluation restores `core_claim_plus`: the method improves quality and robustness over the no-DRM ablation across the fixed crossing, occlusion, and scale scenarios while enforcing the fixed SAM2.1-Tiny parameter constraint.
 - Second continuation audit on 2026-05-26 17:47 found evaluator trust gaps, so the current milestone is held at `core_claim` until the hardened evaluator is validated in-container.
 - Continuation audit on 2026-05-26 17:45 restored `core_claim_plus`: the implementation is the upstream DAM4SAM tracker with the paper's RAM/DRM memory mechanism, evaluation reads saved masks independently of `method/`, and `python validate.py --compare` passes.
 - Continuing-agent audit on 2026-05-26 confirmed `python validate.py --compare` passes and that saved run artifacts exist for all three synthetic scenarios (`crossing`, `occlusion`, and `scale`) for both DAM4SAM and the no-DRM ablation.
@@ -35,6 +39,7 @@
 
 ## Issues
 
+- Fixed and validated after job `bc08f143-cac`: hardened evaluation no longer trusts arbitrary `run.json` sequence paths or method-reported parameter counts.
 - Second continuation audit found that `eval/evaluate_masks.py` trusted `run.json` for the ground-truth sequence and parameter count. Fixed by restricting evaluation to the fixed synthetic benchmark manifests, requiring all three scenarios per scored method, requiring `tracker_name == "sam21pp-T"`, and reporting the fixed 39M parameter count from the benchmark contract rather than from method outputs. A CPU validation job is being submitted to rerun evaluation in the container.
 - Job `aaa52d31-d99` failed before tracker initialization because the gitignored SAM2.1-Tiny checkpoint was missing from `method/DAM4SAM/checkpoints/` on the submitted workspace. Fixed by running `scripts/download.sh` on the internet-enabled node and adding a preflight check in `scripts/run.sh`.
 - Continuing-agent audit found that `scoring/scores.json` existed but the corresponding `method/runs/synthetic_suite` run artifacts were absent, so `scripts/evaluate.sh` could not be rerun standalone from saved outputs. The next submitted job regenerates those artifacts through `scripts/reproduce.sh`.

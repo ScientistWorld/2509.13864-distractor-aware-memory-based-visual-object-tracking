@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-05-26 17:49] - core_claim_plus
+- CPU test job `bc08f143-cac` completed successfully with the hardened evaluator.
+- The job reran `scripts/evaluate.sh` inside the container and then `python validate.py --compare`; all scoring and structure checks passed.
+- Restored `core_claim_plus`: DAM4SAM_T_synthetic remains better than the no-DRM ablation on the fixed three-scenario synthetic suite while preserving the 39M SAM2.1-Tiny parameter constraint.
 
 ### [2026-05-26 17:47] - core_claim
 - Second audit found evaluator trust issues: `run.json` could choose an arbitrary ground-truth manifest and could under-report parameter count.
