@@ -1,10 +1,10 @@
 #!/bin/bash
-# Job script: validate the hardened evaluator against existing run artifacts.
+# Job script: score the visible train and held-out test slices.
 # Runs inside the compute container with /home/user mounted and no internet.
 
 set -euo pipefail
 
 cd /home/user
 
-bash scripts/evaluate.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
