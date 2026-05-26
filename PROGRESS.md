@@ -10,6 +10,10 @@
 
 ## Results
 
+- Job `16fb20a9-c06` completed successfully after the audit fixes:
+  - no-DRM ablation: quality 0.748, accuracy 0.791, robustness 0.944, 39M parameters
+  - DAM4SAM: quality 0.797, accuracy 0.797, robustness 1.000, 39M parameters
+  - `scripts/reproduce.sh` regenerated run artifacts under `method/runs/synthetic_suite`, and `python validate.py --compare` passed.
 - Job `7252e2c9-f0c` reached DAM4SAM tracker initialization but failed before the first prediction because setup downgraded NumPy from the PyTorch base image's 2.1.2 build to 1.26.4. PyTorch then raised `TypeError: expected np.ndarray (got numpy.ndarray)` in `torch.from_numpy`.
 - Job `2b2e13c5-284` completed successfully:
   - no-DRM ablation: quality 0.645, accuracy 0.774, robustness 0.833, 39M parameters
@@ -22,8 +26,7 @@
 
 ## Remaining
 
-- Confirm the DAM4SAM tracker executes end-to-end inside the compute container.
-- Higher milestones would require downloading and evaluating on a real DiDi/VOTS subset or reproducing more paper tables.
+- Higher milestones would require evaluating on a real DiDi/VOTS subset or reproducing additional paper tables beyond the scaled synthetic benchmark.
 
 ## Issues
 

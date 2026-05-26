@@ -15,3 +15,7 @@
 ### [2026-05-26 05:52] - core_claim_plus
 - Expanded the scaled benchmark to crossing, occlusion, and scale-change distractor scenarios.
 - DAM4SAM averaged quality 0.797 and robustness 1.000 versus no-DRM quality 0.748 and robustness 0.944, with both at 39M parameters.
+
+### [2026-05-26 17:40] - core_claim_plus
+- Continuing audit fixed evaluator generality and regenerated all run artifacts in job `16fb20a9-c06`.
+- `scripts/reproduce.sh` and `python validate.py --compare` completed successfully inside the compute container.
