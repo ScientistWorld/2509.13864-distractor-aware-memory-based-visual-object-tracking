@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Regenerate the scaled DAM4SAM synthetic suite end-to-end with the portable checkpoint path, then rerun full/train/test evaluators and validate scores."
+notes: "Final verification passed for the scaled synthetic DAM4SAM gym; scores and method-safe docs were refreshed."

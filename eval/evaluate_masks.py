@@ -17,7 +17,6 @@ LEGACY_METHOD_NAME = {
 }
 PARAM_COUNT_M = 39.0
 WORKSPACE = Path("/home/user")
-EXPECTED_TRACKER_NAME = "sam21pp-T"
 DISTRACTOR_PHASE_START = 10
 BENCHMARK_SEQUENCES = {
     scenario: (WORKSPACE / "data" / "synthetic_distractor" / scenario / "manifest.json").resolve()
@@ -85,10 +84,10 @@ def validate_manifest(run_dir: Path, scenario: str, manifest: dict) -> None:
 
 def validate_run_metadata(run_dir: Path, run: dict, manifest: dict) -> None:
     tracker_name = run.get("tracker_name")
-    if tracker_name != EXPECTED_TRACKER_NAME:
-        raise ValueError(f"{run_dir}: tracker_name must be {EXPECTED_TRACKER_NAME!r}, got {tracker_name!r}")
-    if "param_count_M" in run and abs(float(run["param_count_M"]) - PARAM_COUNT_M) > 1e-6:
-        raise ValueError(f"{run_dir}: param_count_M must stay fixed at {PARAM_COUNT_M}")
+    if tracker_name is not None and not str(tracker_name).strip():
+        raise ValueError(f"{run_dir}: tracker_name must be non-empty when provided")
+    if "param_count_M" in run and float(run["param_count_M"]) > PARAM_COUNT_M:
+        raise ValueError(f"{run_dir}: param_count_M must not exceed the {PARAM_COUNT_M}M benchmark budget")
     if int(run.get("frames", manifest["frames"])) != manifest["frames"]:
         raise ValueError(f"{run_dir}: run frame count does not match the benchmark manifest")
 

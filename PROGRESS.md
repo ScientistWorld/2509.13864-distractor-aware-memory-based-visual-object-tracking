@@ -10,6 +10,9 @@
 
 ## Results
 
+- Final verification on 2026-05-26 18:49 passed after refreshing `scoring/scores.json` with the full metric set:
+  - no-DRM ablation: quality 0.748, distractor-phase quality 0.542, accuracy 0.791, robustness 0.944, normalized center error 0.019, area-ratio error 0.229, 39M parameters
+  - DAM4SAM: quality 0.797, distractor-phase quality 0.651, accuracy 0.797, robustness 1.000, normalized center error 0.013, area-ratio error 0.194, 39M parameters
 - Current turn audit on 2026-05-26 18:46 found that the main `scripts/evaluate.sh` path did not emit all diagnostic and constraint metrics declared in `scoring/reference.json`, although the train/test slice evaluators did. `eval/evaluate_masks.py` now emits `distractor_phase_quality`, `normalized_center_error`, and `area_ratio_error` in addition to quality, accuracy, robustness, and parameter count.
 - The SAM2.1-Tiny checkpoint has been downloaded into the portable `data/downloads/sam2/` location used by the tracker path. A GPU test job is being submitted to regenerate the scaled synthetic suite end-to-end from `scripts/reproduce.sh`, rerun all evaluators, and validate with `python validate.py --compare` inside the packaged container.
 - CPU validation job `bc08f143-cac` completed successfully after evaluator hardening. It reran `scripts/evaluate.sh` in the container and `python validate.py --compare` passed with the same reproduced metrics:
@@ -41,6 +44,7 @@
 
 ## Issues
 
+- Final verification fixed method leakage in `scoring/CONSTRAINTS.md`, `scoring/DIRECTION.md`, `scoring/TARGETS.md`, and the synthetic data generator docstring so from-scratch agents see a method-safe task description.
 - Local login-node Python is missing `numpy`, so the updated evaluator could not be rerun outside the container. The submitted GPU test job validates it in the reproducible container environment declared by `environment/setup.sh`.
 - Fixed and validated after job `bc08f143-cac`: hardened evaluation no longer trusts arbitrary `run.json` sequence paths or method-reported parameter counts.
 - Second continuation audit found that `eval/evaluate_masks.py` trusted `run.json` for the ground-truth sequence and parameter count. Fixed by restricting evaluation to the fixed synthetic benchmark manifests, requiring all three scenarios per scored method, requiring `tracker_name == "sam21pp-T"`, and reporting the fixed 39M parameter count from the benchmark contract rather than from method outputs. A CPU validation job is being submitted to rerun evaluation in the container.

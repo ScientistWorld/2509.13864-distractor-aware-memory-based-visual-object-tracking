@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate a small distractor tracking benchmark.
 
-The sequence is intentionally lightweight so it can smoke-test SAM2/DAM4SAM on
-the cluster. It is not a substitute for DiDi; it is a reproducible fixture for
-checking that the tracker, output format, and evaluator work end to end.
+The sequence is intentionally lightweight so it can smoke-test any tracker on
+the cluster. It is not a substitute for full-scale tracking benchmarks; it is a
+reproducible fixture for checking that the output format and evaluator work end
+to end.
 """
 
 from __future__ import annotations

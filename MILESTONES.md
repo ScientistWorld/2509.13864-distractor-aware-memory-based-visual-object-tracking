@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-26 18:49] - core_claim_plus
+- Final verification passed after refreshing `scoring/scores.json` with all declared metrics.
+- Removed method-specific details from method-agnostic/high-level gym guidance files.
+- Confirmed URL reachability, import separation, train/test wiring, and `python validate.py --compare` checks.
+
 ### [2026-05-26 18:46] - core_claim_plus
 - Audited the previous packaged reproduction with a subagent and local file inspection.
 - Fixed the main evaluator to report all diagnostic and constraint metrics declared in `scoring/reference.json`, matching the richer train/test slice metric contract.

@@ -4,14 +4,20 @@
       "results": {
         "DAM4SAM_T_synthetic": {
           "quality": 0.7967507471952051,
+          "distractor_phase_quality": 0.6512353814600208,
           "accuracy": 0.7967507471952051,
           "robustness": 1.0,
+          "normalized_center_error": 0.01336683630575714,
+          "area_ratio_error": 0.19415235737787617,
           "param_count_M": 39.0
         },
         "SAM2p1_T_no_DRM": {
           "quality": 0.7481039180681811,
+          "distractor_phase_quality": 0.5417800159242169,
           "accuracy": 0.7910939480531005,
           "robustness": 0.9444444444444445,
+          "normalized_center_error": 0.01948434886813746,
+          "area_ratio_error": 0.22864314602670777,
           "param_count_M": 39.0
         }
       }
