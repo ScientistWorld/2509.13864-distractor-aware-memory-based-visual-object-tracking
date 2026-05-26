@@ -7,6 +7,7 @@
 - `data/generate_synthetic_distractor.py` creates a deterministic target-and-distractor tracking fixture.
 - `method/run_tracker.py` runs upstream DAM4SAM or a no-DRM ablation and writes masks plus `run.json`.
 - `eval/evaluate_masks.py` evaluates saved masks without importing `method/`.
+- Audit on 2026-05-26 19:10 confirmed `python validate.py --compare` passes, removed generated job logs, trajectory files, and CUDA cache entries from the git index, and clarified the briefing with the exact DAM update thresholds and ablation-baseline scope.
 
 ## Results
 

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-26 19:10] - core_claim_plus
+- Re-audited the packaged reproduction after handoff.
+- Confirmed `python validate.py --compare` passes with method/eval separation intact.
+- Removed generated job logs, trajectory files, and CUDA cache entries from the git index so the repository ships only reusable reproduction assets.
+
 ### [2026-05-26 18:49] - core_claim_plus
 - Final verification passed after refreshing `scoring/scores.json` with all declared metrics.
 - Removed method-specific details from method-agnostic/high-level gym guidance files.

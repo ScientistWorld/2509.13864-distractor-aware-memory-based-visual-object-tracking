@@ -95,6 +95,7 @@ CLAUDE.md
 # Python package / build directories (agents install under many names)
 .python_packages/
 .cache/
+.nv/
 # Pip cache variants (beyond .cache/)
 .pip_cache/
 .pip-cache/
