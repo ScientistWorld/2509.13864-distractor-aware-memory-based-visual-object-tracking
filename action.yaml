@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed for the scaled synthetic DAM4SAM gym; scores and method-safe docs were refreshed."
+notes: "Re-audited the packaged DAM4SAM reproduction, validated python validate.py --compare, clarified method/eval briefing details, and removed generated job/cache artifacts from git."
