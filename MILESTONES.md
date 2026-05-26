@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-26 18:46] - core_claim_plus
+- Audited the previous packaged reproduction with a subagent and local file inspection.
+- Fixed the main evaluator to report all diagnostic and constraint metrics declared in `scoring/reference.json`, matching the richer train/test slice metric contract.
+- Downloaded the SAM2.1-Tiny checkpoint into `data/downloads/sam2/`, the portable location used by the tracker, and prepared a GPU test job to regenerate the scaled suite end-to-end.
+
 ### [2026-05-26 17:49] - core_claim_plus
 - CPU test job `bc08f143-cac` completed successfully with the hardened evaluator.
 - The job reran `scripts/evaluate.sh` inside the container and then `python validate.py --compare`; all scoring and structure checks passed.

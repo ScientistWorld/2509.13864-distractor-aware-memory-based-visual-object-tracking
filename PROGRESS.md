@@ -10,6 +10,8 @@
 
 ## Results
 
+- Current turn audit on 2026-05-26 18:46 found that the main `scripts/evaluate.sh` path did not emit all diagnostic and constraint metrics declared in `scoring/reference.json`, although the train/test slice evaluators did. `eval/evaluate_masks.py` now emits `distractor_phase_quality`, `normalized_center_error`, and `area_ratio_error` in addition to quality, accuracy, robustness, and parameter count.
+- The SAM2.1-Tiny checkpoint has been downloaded into the portable `data/downloads/sam2/` location used by the tracker path. A GPU test job is being submitted to regenerate the scaled synthetic suite end-to-end from `scripts/reproduce.sh`, rerun all evaluators, and validate with `python validate.py --compare` inside the packaged container.
 - CPU validation job `bc08f143-cac` completed successfully after evaluator hardening. It reran `scripts/evaluate.sh` in the container and `python validate.py --compare` passed with the same reproduced metrics:
   - no-DRM ablation: quality 0.748, accuracy 0.791, robustness 0.944, 39M parameters
   - DAM4SAM: quality 0.797, accuracy 0.797, robustness 1.000, 39M parameters
@@ -39,6 +41,7 @@
 
 ## Issues
 
+- Local login-node Python is missing `numpy`, so the updated evaluator could not be rerun outside the container. The submitted GPU test job validates it in the reproducible container environment declared by `environment/setup.sh`.
 - Fixed and validated after job `bc08f143-cac`: hardened evaluation no longer trusts arbitrary `run.json` sequence paths or method-reported parameter counts.
 - Second continuation audit found that `eval/evaluate_masks.py` trusted `run.json` for the ground-truth sequence and parameter count. Fixed by restricting evaluation to the fixed synthetic benchmark manifests, requiring all three scenarios per scored method, requiring `tracker_name == "sam21pp-T"`, and reporting the fixed 39M parameter count from the benchmark contract rather than from method outputs. A CPU validation job is being submitted to rerun evaluation in the container.
 - Job `aaa52d31-d99` failed before tracker initialization because the gitignored SAM2.1-Tiny checkpoint was missing from `method/DAM4SAM/checkpoints/` on the submitted workspace. Fixed by running `scripts/download.sh` on the internet-enabled node and adding a preflight check in `scripts/run.sh`.

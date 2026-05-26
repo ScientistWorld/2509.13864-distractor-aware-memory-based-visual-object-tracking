@@ -18,6 +18,7 @@ LEGACY_METHOD_NAME = {
 PARAM_COUNT_M = 39.0
 WORKSPACE = Path("/home/user")
 EXPECTED_TRACKER_NAME = "sam21pp-T"
+DISTRACTOR_PHASE_START = 10
 BENCHMARK_SEQUENCES = {
     scenario: (WORKSPACE / "data" / "synthetic_distractor" / scenario / "manifest.json").resolve()
     for scenario in ("crossing", "occlusion", "scale")
@@ -41,6 +42,24 @@ def iou(pred: np.ndarray, gt: np.ndarray) -> float:
     if union == 0:
         return 1.0
     return float(inter / union)
+
+
+def normalized_center_error(pred: np.ndarray, gt: np.ndarray) -> float:
+    if not pred.any() or not gt.any():
+        return 1.0
+    pred_y, pred_x = np.nonzero(pred)
+    gt_y, gt_x = np.nonzero(gt)
+    pred_center = np.array([pred_x.mean(), pred_y.mean()], dtype=np.float64)
+    gt_center = np.array([gt_x.mean(), gt_y.mean()], dtype=np.float64)
+    diag = float(np.hypot(gt.shape[1], gt.shape[0]))
+    return float(np.linalg.norm(pred_center - gt_center) / diag)
+
+
+def capped_area_ratio_error(pred: np.ndarray, gt: np.ndarray) -> float:
+    gt_area = float(gt.sum())
+    if gt_area == 0.0:
+        return 0.0 if not pred.any() else 4.0
+    return float(min(abs(float(pred.sum()) - gt_area) / gt_area, 4.0))
 
 
 def resolve_benchmark_sequence(run_dir: Path, run: dict) -> tuple[str, Path]:
@@ -93,8 +112,18 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]]:
     pred_dir = resolve_pred_dir(run_dir, run)
 
     overlaps = []
+    center_errors = []
+    area_errors = []
+    distractor_phase_overlaps = []
     for frame_idx in range(manifest["frames"]):
-        overlaps.append(iou(load_mask(pred_dir / f"{frame_idx:04d}.png"), load_mask(gt_dir / f"{frame_idx:04d}.png")))
+        pred = load_mask(pred_dir / f"{frame_idx:04d}.png")
+        gt = load_mask(gt_dir / f"{frame_idx:04d}.png")
+        overlap = iou(pred, gt)
+        overlaps.append(overlap)
+        center_errors.append(normalized_center_error(pred, gt))
+        area_errors.append(capped_area_ratio_error(pred, gt))
+        if frame_idx >= DISTRACTOR_PHASE_START:
+            distractor_phase_overlaps.append(overlap)
 
     arr = np.asarray(overlaps, dtype=np.float64)
     tracked = arr > 0.0
@@ -103,8 +132,11 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]]:
     quality = float(arr.mean())
     return method_name, scenario, {
         "quality": quality,
+        "distractor_phase_quality": float(np.mean(distractor_phase_overlaps)),
         "accuracy": accuracy,
         "robustness": robustness,
+        "normalized_center_error": float(np.mean(center_errors)),
+        "area_ratio_error": float(np.mean(area_errors)),
         "param_count_M": PARAM_COUNT_M,
     }
 
