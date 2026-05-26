@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Scaled DAM4SAM reproduction is packaged and validated. The upstream DAM4SAM tracker runs on a three-scenario synthetic distractor suite, improves quality and robustness over the no-DRM ablation at fixed SAM2.1-Tiny parameter count, and evaluation is method-independent."
+notes: "Continuation audit restored core_claim_plus. The vendored DAM4SAM RAM/DRM tracker is used directly, saved mask artifacts validate with python validate.py --compare, and DAM4SAM improves quality/robustness over the no-DRM ablation at fixed SAM2.1-Tiny parameter count."

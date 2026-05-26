@@ -10,6 +10,7 @@
 
 ## Results
 
+- Continuation audit on 2026-05-26 17:45 restored `core_claim_plus`: the implementation is the upstream DAM4SAM tracker with the paper's RAM/DRM memory mechanism, evaluation reads saved masks independently of `method/`, and `python validate.py --compare` passes.
 - Continuing-agent audit on 2026-05-26 confirmed `python validate.py --compare` passes and that saved run artifacts exist for all three synthetic scenarios (`crossing`, `occlusion`, and `scale`) for both DAM4SAM and the no-DRM ablation.
 - Job `16fb20a9-c06` completed successfully after the audit fixes:
   - no-DRM ablation: quality 0.748, accuracy 0.791, robustness 0.944, 39M parameters
@@ -28,6 +29,7 @@
 ## Remaining
 
 - Higher milestones would require evaluating on a real DiDi/VOTS subset or reproducing additional paper tables beyond the scaled synthetic benchmark.
+- The lowest-risk next expansion is a SAM2.1-S version of the same synthetic suite, but it requires adding the small checkpoint download/configuration and per-run parameter counting before it would provide new evidence.
 - The canonical DiDi download was verified on 2026-05-26: `https://go.vicos.si/didi` redirects to Zenodo record `14236144` file `didi.zip`, about 26.2 GiB by HTTP `Content-Length`.
 
 ## Issues
