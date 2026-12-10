@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate_masks_slice.py", line 185, in <module>
+    main()
+  File "/home/user/eval/train/evaluate_masks_slice.py", line 164, in main
+    raise ValueError(f"Method {method!r} is missing benchmark scenarios: {', '.join(missing)}")
+ValueError: Method 'failed_missing_scenario' is missing benchmark scenarios: scale

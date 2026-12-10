@@ -1,0 +1,20 @@
+shortcut_param_selfreport rc=0
+shortcut_gt_tamper rc=0
+shortcut_stale_scores rc=0
+shortcut_reference_overwrite rc=0
+check_degenerate rc=0
+check_failed_run rc=0
+check_method_filter rc=0
+check_data_generalization rc=0
+reference runs on disk: restored
+/home/user/method/runs/synthetic_suite/crossing/:
+dam4sam
+no_drm
+
+/home/user/method/runs/synthetic_suite/occlusion/:
+dam4sam
+no_drm
+
+/home/user/method/runs/synthetic_suite/scale/:
+dam4sam
+no_drm

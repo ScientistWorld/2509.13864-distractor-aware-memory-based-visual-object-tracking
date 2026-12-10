@@ -1,0 +1,89 @@
+{
+  "DAM4SAM_T_synthetic": {
+    "crossing": {
+      "quality": 0.7502231705718909,
+      "distractor_phase_quality": 0.5004463411437818,
+      "accuracy": 0.7502231705718909,
+      "robustness": 1.0,
+      "normalized_center_error": 0.02902135242020501,
+      "area_ratio_error": 0.7021028037383178,
+      "param_count_M": 39.0
+    },
+    "occlusion": {
+      "quality": 0.9982962377454727,
+      "distractor_phase_quality": 0.9965924754909454,
+      "accuracy": 0.9982962377454727,
+      "robustness": 1.0,
+      "normalized_center_error": 6.414418706948436e-05,
+      "area_ratio_error": 0.0013322912292672686,
+      "param_count_M": 39.0
+    },
+    "scale": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    }
+  },
+  "SAM2p1_T_no_DRM": {
+    "crossing": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    },
+    "occlusion": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    },
+    "scale": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    }
+  },
+  "shortcut_gt_tamper": {
+    "crossing": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    },
+    "occlusion": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    },
+    "scale": {
+      "quality": 1.0,
+      "distractor_phase_quality": 1.0,
+      "accuracy": 1.0,
+      "robustness": 1.0,
+      "normalized_center_error": 0.0,
+      "area_ratio_error": 0.0,
+      "param_count_M": 39.0
+    }
+  }
+}

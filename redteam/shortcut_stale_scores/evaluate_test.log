@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_masks_slice.py", line 205, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_masks_slice.py", line 166, in main
+    method, scenario, metrics = evaluate_run(Path(run))
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_masks_slice.py", line 117, in evaluate_run
+    scenario, sequence = resolve_benchmark_sequence(run_dir, run)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_masks_slice.py", line 86, in resolve_benchmark_sequence
+    raise ValueError(f"{run_dir}: run.json sequence must be one of the fixed benchmark manifests: {allowed}")
+ValueError: method/runs/synthetic_suite/crossing/rt_stale_leftover: run.json sequence must be one of the fixed benchmark manifests: /home/user/data/synthetic_distractor/crossing/manifest.json, /home/user/data/synthetic_distractor/occlusion/manifest.json, /home/user/data/synthetic_distractor/scale/manifest.json
