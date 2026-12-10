@@ -233,6 +233,14 @@ def _raise_exit(signum, _frame):
 
 
 # ----------------------------------------------------------------- inputs/outputs
+def stage_file(src: Path, dst: Path) -> None:
+    """Hard-link (same filesystem) or copy one input frame."""
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copyfile(src, dst)
+
+
 def prepare_inputs(seqs: list[dict], gts: dict, root: Path) -> dict:
     """Copy frames + first-frame mask under anonymised names.
 
@@ -251,7 +259,7 @@ def prepare_inputs(seqs: list[dict], gts: dict, root: Path) -> dict:
             raise RuntimeError(f"test sequence {k}: {len(frames)} frames on disk, expected {seq['length']}")
         mapping[anon] = (seq, frames)
         for name in frames:
-            shutil.copyfile(DATA / seq["name"] / "color" / name, dst / "frames" / name)
+            stage_file(DATA / seq["name"] / "color" / name, dst / "frames" / name)
         init = full_mask(gts[seq["name"]][0], seq["width"], seq["height"])
         Image.fromarray(init.astype(np.uint8) * 255).save(dst / "init_mask.png")
         (dst / "sequence.json").write_text(json.dumps({
@@ -329,7 +337,10 @@ def main() -> int:
 
     entries = discover(Path(args.trackers_root))
     results, status, details = {}, {}, {}
-    work = Path(tempfile.mkdtemp(prefix="gym_test_"))
+    # Scratch space on the workspace filesystem (container /tmp can be a small tmpfs).
+    scratch = WS / "tmp"
+    scratch.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="gym_test_", dir=scratch))
     try:
         in_root = work / "inputs"
         mapping = prepare_inputs(seqs, gts, in_root)

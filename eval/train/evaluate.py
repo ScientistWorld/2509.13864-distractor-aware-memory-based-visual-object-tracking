@@ -157,7 +157,10 @@ def stage_inputs(sequences: list[Sequence], root: Path) -> None:
         dst = root / seq.name
         (dst / "frames").mkdir(parents=True)
         for name in seq.frames:
-            shutil.copyfile(seq.dir / "color" / name, dst / "frames" / name)
+            try:
+                os.link(seq.dir / "color" / name, dst / "frames" / name)
+            except OSError:
+                shutil.copyfile(seq.dir / "color" / name, dst / "frames" / name)
         Image.fromarray(seq.gt(0).astype(np.uint8) * 255).save(dst / "init_mask.png")
         (dst / "sequence.json").write_text(json.dumps({
             "name": seq.name, "frames": seq.frames, "width": seq.width,
@@ -205,7 +208,8 @@ def main() -> int:
         print(json.dumps(results, indent=2))
         return 0
 
-    workdir = Path(tempfile.mkdtemp(prefix="gym_train_"))
+    (WS / "tmp").mkdir(parents=True, exist_ok=True)  # container /tmp may be a small tmpfs
+    workdir = Path(tempfile.mkdtemp(prefix="gym_train_", dir=WS / "tmp"))
     try:
         stage_inputs(sequences, workdir / "inputs")
         seen: set[str] = set()

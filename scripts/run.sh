@@ -28,10 +28,11 @@ test -s data/downloads/sam2/sam2.1_hiera_large.pt || { echo "missing SAM2.1-L ch
 chmod u+rwx eval/test 2>/dev/null || true
 
 # Private copy of the test evaluator + data for lane B (made before lane A locks eval/test).
-if [ ! -f tmp/evaltest_b/evaluate.py ]; then
+if [ ! -d tmp/evaltest_b/data ]; then
     rm -rf tmp/evaltest_b
     cp -r eval/test tmp/evaltest_b
 fi
+cp eval/test/evaluate.py eval/test/sequences.json tmp/evaltest_b/   # always the current evaluator
 
 # done_ok FILE N: FILE exists and records at least N trackers with status ok.
 done_ok() { [ -s "$1" ] && [ "$(grep -c '"status": "ok"' "$1")" -ge "$2" ]; }
