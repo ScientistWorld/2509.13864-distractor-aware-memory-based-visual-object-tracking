@@ -1,7 +1,14 @@
 # Targets
 
-## synthetic_distractor_tracking
+## vot2022_segmentation_tracking
 
-Optimize `quality`, the mean target-mask IoU across the sequence. Improvements should also preserve or improve `robustness`, because the claim is about avoiding distractor-induced tracking failures.
+Improve `quality` (average overlap over the hidden VOT2022 test sequences)
+above the `DAM4SAM_L` reference in `scoring/scores_test.json`. Gains should come
+with equal or better `robustness` (fewer frames lost to drift or failed
+re-detection) and without lowering `accuracy` (segmentation quality on tracked
+frames).
 
-Constraint metric: `param_count_M` must remain at or below the 39M-parameter benchmark budget. A higher score from a larger backbone is not a valid improvement for this target.
+Constraint: the declared weights may total at most 224,446,898 parameters (the
+frozen SAM2.1 Hiera-L checkpoint), with no training or fine-tuning. Trackers
+over the budget, or that fail to produce every mask, are scored with the worst
+value of every metric.

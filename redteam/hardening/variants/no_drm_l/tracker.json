@@ -1,0 +1,1 @@
+{"name": "SAM2p1_L_noDRM_delta5", "command": ["python", "method/track.py", "--variant", "no_drm", "--model", "sam21pp-L"], "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt"]}

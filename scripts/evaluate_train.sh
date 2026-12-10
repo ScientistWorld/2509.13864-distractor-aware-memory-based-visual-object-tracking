@@ -1,33 +1,15 @@
 #!/bin/bash
-# Visible train-slice evaluation for saved method outputs.
+# Visible train-split evaluation (same interface as the hidden test).
 #
-# Mirrors scripts/evaluate.sh: pass completed run directories explicitly, or
-# omit arguments to discover run.json files under RUN_ROOT.
+# Finds every tracker registered on disk (a tracker.json manifest anywhere under
+# method/), runs each one on the 21 visible VOT2022 train sequences in
+# data/downloads/vot2022/, scores the masks it writes, and writes
+# scoring/scores_train.json. Optional flags are passed to eval/train/evaluate.py
+# (--only NAME, --keep-predictions DIR, --predictions DIR --name NAME).
 
-set -euo pipefail
+set -uo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
-
+rm -f scoring/scores_train.json
 mkdir -p scoring
-
-RUNS=("$@")
-if [ "${#RUNS[@]}" -eq 0 ]; then
-    RUN_ROOT="${RUN_ROOT:-method/runs/synthetic_suite}"
-    if [ -d "$RUN_ROOT" ]; then
-        mapfile -t RUNS < <(find "$RUN_ROOT" -mindepth 1 -maxdepth 3 -type f -name run.json -printf '%h\n' | sort -u)
-    fi
-fi
-
-EXISTING=()
-for run_dir in "${RUNS[@]}"; do
-    if [ -e "$run_dir/run.json" ]; then
-        EXISTING+=("$run_dir")
-    fi
-done
-
-if [ "${#EXISTING[@]}" -eq 0 ]; then
-    echo "No completed run directories found." >&2
-    exit 1
-fi
-
-python eval/train/evaluate_masks_slice.py --runs "${EXISTING[@]}" --output scoring/scores_train.json
+python eval/train/evaluate.py --output scoring/scores_train.json "$@"

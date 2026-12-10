@@ -1,0 +1,1 @@
+{"name": "DAM4SAM_T", "command": ["python", "method/track.py", "--variant", "dam4sam", "--model", "sam21pp-T"], "weights": ["data/downloads/sam2/sam2.1_hiera_tiny.pt"]}

@@ -27,7 +27,7 @@ def keep_largest_component(mask):
 def determine_tracker(tracker_name):
     path_ = os.path.abspath(os.path.dirname(__file__))
     if tracker_name == "sam21pp-L":
-        checkpoint = os.path.join(path_, "../checkpoints/sam2.1_hiera_large.pt")
+        checkpoint = os.path.join(path_, "../../../data/downloads/sam2/sam2.1_hiera_large.pt")
         model_cfg = "sam21pp_hiera_l.yaml"
     elif tracker_name == "sam21pp-B":
         checkpoint = os.path.join(path_, "../checkpoints/sam2.1_hiera_base_plus.pt")

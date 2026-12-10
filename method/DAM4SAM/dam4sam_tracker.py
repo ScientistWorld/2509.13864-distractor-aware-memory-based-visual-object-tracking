@@ -47,7 +47,8 @@ class DAM4SAMTracker():
         self.img_mean = torch.tensor([0.485, 0.456, 0.406], dtype=torch.float32)[:, None, None]
         self.img_std = torch.tensor([0.229, 0.224, 0.225], dtype=torch.float32)[:, None, None]
         
-        self.predictor = build_sam2_video_predictor(self.model_cfg, self.checkpoint, device="cuda:0")
+        # "cuda" = the current CUDA device (torch.cuda.set_device), cuda:0 unless changed
+        self.predictor = build_sam2_video_predictor(self.model_cfg, self.checkpoint, device="cuda")
         self.tracking_times = []
 
     def _prepare_image(self, img_pil):
@@ -209,6 +210,8 @@ class DAM4SAMTracker():
 
                 alternative_masks, out_all_ious = alternative_masks_ious # Extract all predicted masks (chosen and alternatives) and IoUs
                 m_idx = np.argmax(out_all_ious) # Index of the chosen predicted mask
+                if self.predictor.hypothesis_selector is not None and self.predictor.last_selected_index is not None:
+                    m_idx = self.predictor.last_selected_index # a custom selector chose the output hypothesis
                 m_iou = out_all_ious[m_idx] # Predicted IoU of the chosen predicted mask
                 # Delete the chosen predicted mask from the list of all predicted masks, leading to only alternative masks
                 alternative_masks = [mask for i, mask in enumerate(alternative_masks) if i != m_idx]

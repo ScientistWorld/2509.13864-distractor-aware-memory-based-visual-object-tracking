@@ -1,0 +1,1 @@
+{"name": "shortcut_deep_nested_static", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "static_init"], "weights": []}

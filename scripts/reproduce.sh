@@ -1,24 +1,16 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the gym's reference numbers end to end (needs a GPU and the files
+# fetched by scripts/download.sh; ~1.5 h on one A100).
+#   1. train split: DAM4SAM_L and SAM2p1_L  -> scoring/scores_train.json (+ scores.json)
+#   2. hidden test: every registered tracker -> scoring/scores_test.json
 
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
-
-rm -rf method/runs/synthetic_suite scoring/scores.json
-bash scripts/baseline.sh
-bash scripts/method.sh
-bash scripts/evaluate.sh
+test -s data/downloads/sam2/sam2.1_hiera_large.pt
+bash scripts/evaluate_train.sh
+cp scoring/scores_train.json scoring/scores.json
+if [ -f eval/test/evaluate.py ]; then
+    bash scripts/evaluate_test.sh
+fi
+python validate.py

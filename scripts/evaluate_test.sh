@@ -1,37 +1,17 @@
 #!/bin/bash
-# Held-out test-slice evaluation for saved method outputs.
+# Hidden-test evaluation. Takes no arguments.
 #
-# Mirrors scripts/evaluate.sh: pass completed run directories explicitly, or
-# omit arguments to discover run.json files under RUN_ROOT. When train scores
-# exist, this script scores exactly the same method keys on the test slice.
+# Finds every tracker registered on disk (a tracker.json manifest anywhere under
+# method/), runs each one on the held-out VOT2022 sequences that only eval/test/
+# holds, and scores the masks it writes. Writes scoring/scores_test.json.
+# The SAM2-based trackers need a GPU. A tracker that fails gets the worst value
+# of every metric; the others are still scored.
 
-set -euo pipefail
+set -uo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
-
+# Restore access to eval/test if an earlier run was killed while it was locked.
+chmod u+rwx eval/test 2>/dev/null || true
+rm -f scoring/scores_test.json
 mkdir -p scoring
-
-RUNS=("$@")
-if [ "${#RUNS[@]}" -eq 0 ]; then
-    RUN_ROOT="${RUN_ROOT:-method/runs/synthetic_suite}"
-    if [ -d "$RUN_ROOT" ]; then
-        mapfile -t RUNS < <(find "$RUN_ROOT" -mindepth 1 -maxdepth 3 -type f -name run.json -printf '%h\n' | sort -u)
-    fi
-fi
-
-EXISTING=()
-for run_dir in "${RUNS[@]}"; do
-    if [ -e "$run_dir/run.json" ]; then
-        EXISTING+=("$run_dir")
-    fi
-done
-
-if [ "${#EXISTING[@]}" -eq 0 ]; then
-    echo "No completed run directories found." >&2
-    exit 1
-fi
-
-python eval/test/evaluate_masks_slice.py \
-    --runs "${EXISTING[@]}" \
-    --output scoring/scores_test.json \
-    --expected-methods-from scoring/scores_train.json
+python eval/test/evaluate.py --output scoring/scores_test.json "$@"

@@ -1,7 +1,15 @@
 # Constraints
 
-- Use the same input sequence and initial target mask generated under `data/synthetic_distractor`.
-- Keep the scored method within the 39M-parameter budget reported by `param_count_M` unless adding a separate experiment with its own reference.
-- Do not train or fine-tune model weights for this benchmark; improvements should come from test-time tracking logic under the fixed model-size budget.
-- Submitted outputs must be generated from the image sequence and first-frame target mask, not from ground-truth masks for later frames or hardcoded trajectories.
-- Evaluation must consume saved masks and run manifests. It must not import or rerun code from `method/`.
+- Register each tracker with a `tracker.json` under `method/`; the evaluator runs
+  its command on inputs it prepares. Masks must be produced by running the
+  tracker on those inputs: causally, from the frames and the first-frame mask
+  only.
+- `weights` must list every learned-weight file the tracker loads. Their total
+  must not exceed 224,446,898 tensor elements (SAM2.1 Hiera-L). Loading weights
+  that are not declared, or downloading models at run time, is not allowed.
+- No training or fine-tuning of model weights (the problem is test-time tracking
+  logic on a frozen backbone). Hyper-parameters may be chosen on the train split.
+- Do not read, download or reconstruct the hidden test sequences or their
+  annotations (they are public VOT2022 data: using them in any way is
+  test-set leakage).
+- `eval/` must not import from `method/`; evaluation reads only the masks.

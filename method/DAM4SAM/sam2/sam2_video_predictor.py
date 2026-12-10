@@ -1032,6 +1032,7 @@ class SAM2VideoPredictor(SAM2Base):
 
         # point and mask should not appear as input simultaneously on the same frame
         assert point_inputs is None or mask_inputs is None
+        self.last_selected_iou = None
         current_out = self.track_step(
             frame_idx=frame_idx,
             is_init_cond_frame=is_init_cond_frame,
@@ -1079,6 +1080,8 @@ class SAM2VideoPredictor(SAM2Base):
             "all_pred_masks": current_out["all_pred_masks"],
             "n_pixels_pos": current_out["n_pixels_pos"],
             "iou": current_out["iou"],
+            # predicted IoU of the selected hypothesis (gym hook, read only when ram_min_iou > 0)
+            "sel_iou": 1.0 if self.last_selected_iou is None else self.last_selected_iou,
         }
         return compact_current_out, pred_masks_gpu
 

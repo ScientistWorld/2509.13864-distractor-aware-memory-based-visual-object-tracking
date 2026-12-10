@@ -1,5 +1,10 @@
 # Research Direction
 
-Future work should stay within test-time identity preservation and tracking-state management for segmentation-based object trackers. Valid improvements should help the tracker remain locked onto the initialized object when visually similar objects appear, while preserving the same tracked-object task and evaluation interface.
+Improve test-time identity preservation and memory/state management of
+segmentation-based trackers on a fixed frozen backbone: what to store in
+memory, when to update it, how to choose among hypotheses, how to recover after
+occlusion, and how to resist look-alike distractors.
 
-Switching to a different supervised tracker, using larger backbones to win the parameter-constrained target, or baking target trajectories into the evaluator is outside scope.
+Out of scope: larger or additional pretrained models beyond the parameter
+budget, training or fine-tuning, per-sequence hand tuning, and anything that
+uses knowledge of the test sequences.

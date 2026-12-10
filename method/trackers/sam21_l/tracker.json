@@ -1,0 +1,6 @@
+{
+  "name": "SAM2p1_L",
+  "description": "Original SAM2.1 memory (init frame + 6 most recent frames, every frame) on frozen SAM2.1 Hiera-L. The paper's baseline.",
+  "command": ["python", "method/track.py", "--variant", "sam21", "--model", "sam21pp-L"],
+  "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt"]
+}

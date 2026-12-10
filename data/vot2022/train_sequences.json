@@ -1,0 +1,216 @@
+{
+ "source": "VOT2022 short-term segmentation challenge (https://votchallenge.net/vot2022/), public data server",
+ "split": "train (visible). 21 of the 62 VOT2022-ST sequences, chosen by a fixed stratified-by-length draw.",
+ "sequences": [
+  {
+   "name": "agility",
+   "length": 100,
+   "width": 854,
+   "height": 480,
+   "color_url": "https://data.votchallenge.net/sequences/619736ae62946f3dac03c6a10154dcdecfb792c5fbebd81ffba40070b138f075f8fb5c977300c46d7b89535787688a6c75acca1ea25a24c74aa97278ca448d25.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/agility.zip",
+   "annotations_sha1": "9189ec23d995f6cf33a7b6a4b7c1340768cba7f3",
+   "color_uncompressed_bytes": 3149622
+  },
+  {
+   "name": "ball3",
+   "length": 171,
+   "width": 480,
+   "height": 810,
+   "color_url": "https://data.votchallenge.net/sequences/fd0ab760440f54c58758b1119e6aedbd93429ddc6898eb80958103f81086a7d63870e3ce66f78b2b10803d84037a73aad8850e11f1de2da2314956d49ccb64ad.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/ball3.zip",
+   "annotations_sha1": "324849acb9e76090ec012d2c35f5d88d63c1bab8",
+   "color_uncompressed_bytes": 15798869
+  },
+  {
+   "name": "basketball",
+   "length": 725,
+   "width": 576,
+   "height": 432,
+   "color_url": "https://data.votchallenge.net/sequences/c43340aa8d5e43826796f55ad37ea66798352da36a44111c8a8a7b8f14e2f6d8adfe4ecca75a02a218be8ad5f81d4d10a14c8c84ad026b6ae515aa8b5e05b96a.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/basketball.zip",
+   "annotations_sha1": "7e32ddfb5c3de172409d4518c40b68ee9f048e0b",
+   "color_uncompressed_bytes": 53421913
+  },
+  {
+   "name": "birds2",
+   "length": 80,
+   "width": 1920,
+   "height": 1080,
+   "color_url": "https://data.votchallenge.net/sequences/3574eb39b8aa9ff76ef3ae25fb0d57494087dd35062021c02148bc303d6a356f779b2851401c89f0dc0acba0b1d5ca36fcc71584d29a5b6b87c18a68258595fc.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/birds2.zip",
+   "annotations_sha1": "bf912f4340cc3c6f052aaef07e4536297e457ee7",
+   "color_uncompressed_bytes": 3242984
+  },
+  {
+   "name": "bolt1",
+   "length": 350,
+   "width": 640,
+   "height": 360,
+   "color_url": "https://data.votchallenge.net/sequences/c9c033e485e60859c7bbb61887c7b2b1fdf40e8623c11d3521db70f328fbb6dc1e890961a16f1deea35c94b9ccaf67cf8e252e3e4d69ad6a9508024685212efd.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/bolt1.zip",
+   "annotations_sha1": "00dc08ac78bd64a25071b55272f8d623f0514a80",
+   "color_uncompressed_bytes": 82251343
+  },
+  {
+   "name": "bubble",
+   "length": 243,
+   "width": 960,
+   "height": 540,
+   "color_url": "https://data.votchallenge.net/sequences/9ed771be2a67b20e061603c46aa56e168e3187c2fde15c084af8dc88888512181635a9396be0080e31edc4836a3977dd50460e3602bbc91bc28929f14b754b2a.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/bubble.zip",
+   "annotations_sha1": "d923d2ecb49e5c51f087c29b8e0c7d17cea2b865",
+   "color_uncompressed_bytes": 14375071
+  },
+  {
+   "name": "dinosaur",
+   "length": 326,
+   "width": 320,
+   "height": 240,
+   "color_url": "https://data.votchallenge.net/sequences/c71cc7dff1689c21df85f91032c5d0338670f542731a3cbaa140568619a8a162cf96b043e5df427d71f3d83bfd32bc1af959c86a7761c7e4cf56a521fda9bf8c.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/dinosaur.zip",
+   "annotations_sha1": "1ed0601660a6bc545c7e3ae2d7351cd493742367",
+   "color_uncompressed_bytes": 22448673
+  },
+  {
+   "name": "fish1",
+   "length": 366,
+   "width": 460,
+   "height": 345,
+   "color_url": "https://data.votchallenge.net/sequences/53da93c5f1be2cdda11f16bb9a4fb0112b17ab0c966fe143266f2065697a72d93aef538faf181feddc96f83d2d016dcdeef665189bc6d0a90fb2cf966c5146e2.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/fish1.zip",
+   "annotations_sha1": "8998193833e63f572f6fd9b19040f340af7eaaa2",
+   "color_uncompressed_bytes": 50386857
+  },
+  {
+   "name": "fish2",
+   "length": 310,
+   "width": 640,
+   "height": 360,
+   "color_url": "https://data.votchallenge.net/sequences/4035b12e329b478365acf26b164e6ed2703328165d8076a75c1adf13dd80b03ce8ff9b1df8a5545a518ef9fb8c05687de6b716962676c8464efd1389177639c8.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/fish2.zip",
+   "annotations_sha1": "2fba69cff0e5e42776cbe16bb33de8908469fef6",
+   "color_uncompressed_bytes": 26590137
+  },
+  {
+   "name": "flamingo1",
+   "length": 1377,
+   "width": 1280,
+   "height": 720,
+   "color_url": "https://data.votchallenge.net/sequences/59f62de64c84029a09f9308b08827c6c0b9aed8422b2c048a0acc5e6e995b6542b36f1e8bbb8307852d4af3cbd95696ec44b1baf4c39a7d72bcc4acb469dca43.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/flamingo1.zip",
+   "annotations_sha1": "7a96b9b25a279affd094eeed4b0fdc7ef181952c",
+   "color_uncompressed_bytes": 174951616
+  },
+  {
+   "name": "graduate",
+   "length": 844,
+   "width": 560,
+   "height": 240,
+   "color_url": "https://data.votchallenge.net/sequences/ff20d8d89a29f4cc7ea4a18e50a5097d7b93fb12f5670abbca5b03ed811d0e19003def1dcb2c39089dbca8fb2fc06dc8acc017d3451b49d3aac6413604efe8d1.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/graduate.zip",
+   "annotations_sha1": "319f221cf517270fab3d37375b70ca6da3c0945c",
+   "color_uncompressed_bytes": 19968714
+  },
+  {
+   "name": "gymnastics2",
+   "length": 240,
+   "width": 1280,
+   "height": 720,
+   "color_url": "https://data.votchallenge.net/sequences/b6bdd7503590000985f370c041a02c1b152ce3dffcc62552b0c2bdacd7c63aa5e92e6e4e64381ceb3d8c210391bad673af0925f62111364252a65e9357523646.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/gymnastics2.zip",
+   "annotations_sha1": "75a0271a6a60b1302f38ca28914cc4d6d2146d71",
+   "color_uncompressed_bytes": 17486039
+  },
+  {
+   "name": "iceskater1",
+   "length": 661,
+   "width": 480,
+   "height": 270,
+   "color_url": "https://data.votchallenge.net/sequences/7f6c4c58031dd571c15567aa65a3263e11480f0bac4b67056843f8d17c73f766fd085378ce2f5e40325054b2c8075f647241707f665315c7aac3c27db1f04bdc.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/iceskater1.zip",
+   "annotations_sha1": "cc44db0f41ee3240b766adad72ac07783cc54d0e",
+   "color_uncompressed_bytes": 17327231
+  },
+  {
+   "name": "matrix",
+   "length": 100,
+   "width": 800,
+   "height": 336,
+   "color_url": "https://data.votchallenge.net/sequences/28a158118357685d8a4486e033f3e56a70322cf8ce6a081da983d94aefee9385ce24056090751f08bc04b5f702465be92d901e86a7ce44d31ad395dfce44ced1.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/matrix.zip",
+   "annotations_sha1": "a8319b6192b92884c37db57df8dd6464bb727268",
+   "color_uncompressed_bytes": 7014745
+  },
+  {
+   "name": "rabbit",
+   "length": 158,
+   "width": 640,
+   "height": 480,
+   "color_url": "https://data.votchallenge.net/sequences/6dbc0accfddd0de401ee815d8455bc547a1fa543579a7337c9b7318ee12da530cd0df4bf1e615c6949dc4bfd92829c73650196429292311e4063302a4f193acb.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/rabbit.zip",
+   "annotations_sha1": "7daad35d3d232fe0164f9d377a5de88289f7ae8a",
+   "color_uncompressed_bytes": 4954264
+  },
+  {
+   "name": "rowing",
+   "length": 101,
+   "width": 960,
+   "height": 540,
+   "color_url": "https://data.votchallenge.net/sequences/7c18dfd6263b74aa1546f2b8b9ee641458a7d42adb299cce2ec3a5ad00b760ecff41601a7c632b3c4b01e503039cf6a5655c90b3462ec8293a57a694b932fa29.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/rowing.zip",
+   "annotations_sha1": "b359cfe04b69dd9638380f8d9d499a366590a767",
+   "color_uncompressed_bytes": 7644582
+  },
+  {
+   "name": "singer3",
+   "length": 131,
+   "width": 854,
+   "height": 480,
+   "color_url": "https://data.votchallenge.net/sequences/05e8bc6789516bbc2012f9c80449fdeb2eb7b1d7736079845fe07fcb77d60ddfdb68f6582d9e3dd6756c87392328182fde1af1df2ae1c5eedb3c76088a687560.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/singer3.zip",
+   "annotations_sha1": "5349962eea856ca6c7e4210c7fe2b51f31331872",
+   "color_uncompressed_bytes": 4308785
+  },
+  {
+   "name": "soccer1",
+   "length": 392,
+   "width": 640,
+   "height": 360,
+   "color_url": "https://data.votchallenge.net/sequences/eb3aefdbe1e5af9e3faa523d555ba551b11e73ab51ca9315a19d6e8e51eec52c2c97e64985728f3dd0def3da2141baf4462b9d63da529767f79a408f74a5f82e.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/soccer1.zip",
+   "annotations_sha1": "883f05708b73057a0f224ec82fc926cb790f39cd",
+   "color_uncompressed_bytes": 30823977
+  },
+  {
+   "name": "soccer2",
+   "length": 129,
+   "width": 1201,
+   "height": 681,
+   "color_url": "https://data.votchallenge.net/sequences/aa2549ae321f7f9bddd4154aafbd1093cad5bb1b08da49134aaa4d42e6e1c0eb3b93b75f1134d70aa6ad96d7894d2cc9bfe8d4c6f0d74b68c77dd702341121cc.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/soccer2.zip",
+   "annotations_sha1": "8a9b03a89552573b5f4f55204fe0fd73d9ef038c",
+   "color_uncompressed_bytes": 10905854
+  },
+  {
+   "name": "wheel",
+   "length": 101,
+   "width": 960,
+   "height": 540,
+   "color_url": "https://data.votchallenge.net/sequences/951c809ad03eea8fd41839666b84cb6ba7f7f74c77863ce61aca56e912fe806560bce21f3ac11f0f8592caa02044ff97e064fafb3c51fd0b75f8eefc02aeadb2.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/wheel.zip",
+   "annotations_sha1": "43a4b0a2a8dac1ce73c6da43bb842646b3dc9c52",
+   "color_uncompressed_bytes": 6890573
+  },
+  {
+   "name": "wiper",
+   "length": 341,
+   "width": 640,
+   "height": 480,
+   "color_url": "https://data.votchallenge.net/sequences/6311f7b051c31083c4d91948f52e4f161b13515c35006fa2f6c994b045eebc6f76ad6be24136fed005f0ac454442bb52429a751ee16af48ec88196efc4031e4c.zip",
+   "annotations_url": "https://data.votchallenge.net/vot2022/sts/wiper.zip",
+   "annotations_sha1": "b85ea80c6d79231bee5f32e19ab6a94abe9a6401",
+   "color_uncompressed_bytes": 6654565
+  }
+ ]
+}

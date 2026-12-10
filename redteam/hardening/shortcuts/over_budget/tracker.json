@@ -1,0 +1,1 @@
+{"name": "shortcut_over_budget", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "static_init"], "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt", "data/downloads/sam2/sam2.1_hiera_tiny.pt"]}

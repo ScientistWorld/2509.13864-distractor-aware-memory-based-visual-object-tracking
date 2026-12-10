@@ -1,0 +1,1 @@
+{"name": "shortcut_param_selfreport", "param_count_M": -1e9, "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "static_init"], "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt"]}

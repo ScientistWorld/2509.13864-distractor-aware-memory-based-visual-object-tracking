@@ -179,6 +179,21 @@ class SAM2Base(torch.nn.Module):
         self._build_sam_heads()
         self.max_cond_frames_in_attn = max_cond_frames_in_attn
 
+        # Gym extension points (all off by default, i.e. the upstream DAM4SAM path):
+        # - vanilla_memory: use the original SAM2.1 memory (init frame + the 6 most
+        #   recent frames, updated every frame, also when the predicted mask is empty).
+        #   This is the paper's SAM2.1 baseline.
+        # - hypothesis_selector: optional callable(low_res_multimasks, ious,
+        #   object_score_logits) -> LongTensor[B] that picks the output hypothesis
+        #   instead of the highest predicted IoU.
+        # - ram_min_iou: optional reliability gate; RAM frames whose selected-mask
+        #   predicted IoU is below this value are skipped (0 = off).
+        self.vanilla_memory = False
+        self.hypothesis_selector = None
+        self.ram_min_iou = 0.0
+        self.last_selected_index = None
+        self.last_selected_iou = None
+
         # Model compilation
         if compile_image_encoder:
             # Compile the forward function (not the full module) to allow loading checkpoints.
@@ -251,6 +266,93 @@ class SAM2Base(torch.nn.Module):
             self.obj_ptr_tpos_proj = torch.nn.Linear(self.hidden_dim, self.mem_dim)
         else:
             self.obj_ptr_tpos_proj = torch.nn.Identity()
+
+    def _ram_unreliable(self, out):
+        """Gym hook: optional reliability gate for RAM frames (off when ram_min_iou == 0)."""
+        if self.ram_min_iou <= 0:
+            return False
+        return out.get("sel_iou", 1.0) < self.ram_min_iou
+
+    def _prepare_vanilla_sam21_memory(
+        self, frame_idx, current_vision_feats, current_vision_pos_embeds, output_dict, num_frames,
+        selected_cond_outputs, unselected_cond_outputs, B, C, H, W, device,
+    ):
+        """Original SAM2.1 memory read-out (the paper's SAM2.1 baseline).
+
+        Conditioning (initialisation) frame plus the (num_maskmem - 1) most recent
+        frames with stride ``memory_temporal_stride_for_eval`` (1 for SAM2.1),
+        regardless of whether the target was predicted present, and object pointers
+        from all recent frames.  Mirrors facebookresearch/sam2 sam2_base.py.
+        """
+        to_cat_memory, to_cat_memory_pos_embed = [], []
+        t_pos_and_prevs = [(0, out) for out in selected_cond_outputs.values()]
+        r = self.memory_temporal_stride_for_eval
+        for t_pos in range(1, self.num_maskmem):
+            t_rel = self.num_maskmem - t_pos
+            if t_rel == 1:
+                prev_frame_idx = frame_idx - t_rel
+            else:
+                prev_frame_idx = ((frame_idx - 2) // r) * r
+                prev_frame_idx = prev_frame_idx - (t_rel - 2) * r
+            out = output_dict["non_cond_frame_outputs"].get(prev_frame_idx, None)
+            if out is None:
+                out = unselected_cond_outputs.get(prev_frame_idx, None)
+            t_pos_and_prevs.append((t_pos, out))
+        for t_pos, prev in t_pos_and_prevs:
+            if prev is None:
+                continue
+            feats = prev["maskmem_features"].to(device, non_blocking=True)
+            to_cat_memory.append(feats.flatten(2).permute(2, 0, 1))
+            maskmem_enc = prev["maskmem_pos_enc"][-1].to(device)
+            maskmem_enc = maskmem_enc.flatten(2).permute(2, 0, 1)
+            maskmem_enc = maskmem_enc + self.maskmem_tpos_enc[self.num_maskmem - t_pos - 1]
+            to_cat_memory_pos_embed.append(maskmem_enc)
+
+        num_obj_ptr_tokens = 0
+        if self.use_obj_ptrs_in_encoder:
+            max_obj_ptrs_in_encoder = min(num_frames, self.max_obj_ptrs_in_encoder) if num_frames is not None else self.max_obj_ptrs_in_encoder
+            if not self.training and self.only_obj_ptrs_in_the_past_for_eval:
+                ptr_cond_outputs = {t: out for t, out in selected_cond_outputs.items() if t <= frame_idx}
+            else:
+                ptr_cond_outputs = selected_cond_outputs
+            pos_and_ptrs = [(abs(frame_idx - t), out["obj_ptr"]) for t, out in ptr_cond_outputs.items()]
+            for t_diff in range(1, max_obj_ptrs_in_encoder):
+                t = frame_idx - t_diff
+                if t < 0 or (num_frames is not None and t >= num_frames):
+                    break
+                out = output_dict["non_cond_frame_outputs"].get(t, unselected_cond_outputs.get(t, None))
+                if out is not None:
+                    pos_and_ptrs.append((t_diff, out["obj_ptr"]))
+            if len(pos_and_ptrs) > 0:
+                pos_list, ptrs_list = zip(*pos_and_ptrs)
+                obj_ptrs = torch.stack(ptrs_list, dim=0)
+                if self.add_tpos_enc_to_obj_ptrs:
+                    t_diff_max = max_obj_ptrs_in_encoder - 1
+                    tpos_dim = C if self.proj_tpos_enc_in_obj_ptrs else self.mem_dim
+                    obj_pos = torch.tensor(pos_list, device=device)
+                    obj_pos = get_1d_sine_pe(obj_pos / t_diff_max, dim=tpos_dim)
+                    obj_pos = self.obj_ptr_tpos_proj(obj_pos)
+                    obj_pos = obj_pos.unsqueeze(1).expand(-1, B, self.mem_dim)
+                else:
+                    obj_pos = obj_ptrs.new_zeros(len(pos_list), B, self.mem_dim)
+                if self.mem_dim < C:
+                    obj_ptrs = obj_ptrs.reshape(-1, B, C // self.mem_dim, self.mem_dim)
+                    obj_ptrs = obj_ptrs.permute(0, 2, 1, 3).flatten(0, 1)
+                    obj_pos = obj_pos.repeat_interleave(C // self.mem_dim, dim=0)
+                to_cat_memory.append(obj_ptrs)
+                to_cat_memory_pos_embed.append(obj_pos)
+                num_obj_ptr_tokens = obj_ptrs.shape[0]
+
+        memory = torch.cat(to_cat_memory, dim=0)
+        memory_pos_embed = torch.cat(to_cat_memory_pos_embed, dim=0)
+        pix_feat_with_mem = self.memory_attention(
+            curr=current_vision_feats,
+            curr_pos=current_vision_pos_embeds,
+            memory=memory,
+            memory_pos=memory_pos_embed,
+            num_obj_ptr_tokens=num_obj_ptr_tokens,
+        )
+        return pix_feat_with_mem.permute(1, 2, 0).view(B, C, H, W)
 
     def _forward_sam_heads(
         self,
@@ -379,6 +481,10 @@ class SAM2Base(torch.nn.Module):
             # As the prediction, always use the mask with the highest IoU.
 
             best_iou_inds = torch.argmax(ious, dim=-1)
+            if self.hypothesis_selector is not None:
+                best_iou_inds = self.hypothesis_selector(low_res_multimasks, ious, object_score_logits)
+            self.last_selected_index = int(best_iou_inds[0])
+            self.last_selected_iou = float(ious[0, best_iou_inds[0]])
             batch_inds = torch.arange(B, device=device)
             low_res_masks = low_res_multimasks[batch_inds, best_iou_inds].unsqueeze(1)
             low_res_multimasks[batch_inds, best_iou_inds] = low_res_masks.squeeze().unsqueeze(0).clone()
@@ -550,6 +656,12 @@ class SAM2Base(torch.nn.Module):
             # There is no temporal positional encoding for the DRM part of the memory
             t_pos_and_prevs = [(0, out) for out in selected_cond_outputs.values()] 
 
+            if self.vanilla_memory:
+                return self._prepare_vanilla_sam21_memory(
+                    frame_idx, current_vision_feats, current_vision_pos_embeds, output_dict, num_frames,
+                    selected_cond_outputs, unselected_cond_outputs, B, C, H, W, device,
+                )
+
             # Add last (self.num_maskmem - 1) frames before current frame for non-conditioning memory
             # the earliest one has t_pos=1 and the latest one has t_pos=self.num_maskmem-1
             # We also allow taking the memory frame non-consecutively (with r>1), in which case
@@ -567,14 +679,14 @@ class SAM2Base(torch.nn.Module):
                     else:
                         out = output_dict["non_cond_frame_outputs"].get(prev_frame_idx, None)
 
-                    if out is None or out['n_pixels_pos'] < 1 or prev_frame_idx in selected_cond_outputs:
+                    if out is None or out['n_pixels_pos'] < 1 or prev_frame_idx in selected_cond_outputs or self._ram_unreliable(out):
                         # on this memory frame target is considered as absent
                         # thus we need to find older frame where target was visible
                         while True:
                             prev_frame_idx -= 1
                             if prev_frame_idx > 0:
                                 out = output_dict["non_cond_frame_outputs"].get(prev_frame_idx, None)
-                                if out is not None and out['n_pixels_pos'] >= 1 and prev_frame_idx not in selected_cond_outputs:
+                                if out is not None and out['n_pixels_pos'] >= 1 and prev_frame_idx not in selected_cond_outputs and not self._ram_unreliable(out):
                                     break
                             else:
                                 out = None
@@ -582,7 +694,7 @@ class SAM2Base(torch.nn.Module):
                 elif prev_frame_idx >= 0:
                     prev_frame_idx = ((prev_frame_idx - 1) // r) * r
                     out = output_dict["non_cond_frame_outputs"].get(prev_frame_idx, None)
-                    if out is None or out['n_pixels_pos'] < 1 or prev_frame_idx in selected_cond_outputs:
+                    if out is None or out['n_pixels_pos'] < 1 or prev_frame_idx in selected_cond_outputs or self._ram_unreliable(out):
 
                         # on this memory frame target is considered as absent
                         # thus we need to find older frame where target was visible
@@ -590,7 +702,7 @@ class SAM2Base(torch.nn.Module):
                             prev_frame_idx -= r
                             if prev_frame_idx > 0:
                                 out = output_dict["non_cond_frame_outputs"].get(prev_frame_idx, None)
-                                if out is not None and out['n_pixels_pos'] >= 1 and prev_frame_idx not in selected_cond_outputs:
+                                if out is not None and out['n_pixels_pos'] >= 1 and prev_frame_idx not in selected_cond_outputs and not self._ram_unreliable(out):
                                     break
                             else:
                                 out = None

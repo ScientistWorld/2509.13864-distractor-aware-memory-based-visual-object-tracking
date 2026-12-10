@@ -1,28 +1,10 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Run the paper's method (DAM4SAM on SAM2.1 Hiera-L, registered in
+# method/trackers/dam4sam_l/tracker.json) on the visible train split and score it.
 #
 # Usage:
 #   bash scripts/method.sh
 
 set -euo pipefail
-
-cd /home/user
-
-SCENARIOS=(crossing occlusion scale)
-
-for scenario in "${SCENARIOS[@]}"; do
-    python data/generate_synthetic_distractor.py \
-        --output "data/synthetic_distractor/${scenario}" \
-        --frames 18 \
-        --width 192 \
-        --height 128 \
-        --scenario "$scenario"
-
-    python method/run_tracker.py \
-        --sequence "data/synthetic_distractor/${scenario}/manifest.json" \
-        --output "method/runs/synthetic_suite/${scenario}/dam4sam" \
-        --tracker-name sam21pp-T \
-        --variant dam4sam
-done
+cd "$(dirname "$0")/.."
+bash scripts/evaluate.sh --only DAM4SAM_L

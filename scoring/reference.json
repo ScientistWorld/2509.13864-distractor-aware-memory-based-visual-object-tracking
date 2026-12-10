@@ -1,61 +1,43 @@
 {
   "experiments": {
-    "synthetic_distractor_tracking": {
-      "description": "Scaled single-object distractor tracking suite. Paper reference values are the DiDi tiny-model comparison from Table 13: SAM2p1_T_no_DRM is aligned to the tiny SAM2.1/SAM-T row for a resource-matched no-DRM gym ablation, and DAM4SAM_T_synthetic is aligned to the D4S-T row. Reproduced scores are computed on local synthetic distractor scenarios with the same metric family and should be interpreted as scaled evidence, not a direct DiDi benchmark match.",
+    "vot2022_segmentation_tracking": {
+      "description": "Single-object tracking by segmentation on real VOT2022-ST sequences (mask ground truth, 30 fps, many with look-alike distractors). Each tracker is initialised with the first-frame mask and run once without resets over every sequence (VOT 'unsupervised' protocol). The hidden test is 41 held-out sequences (12,616 scored frames); the visible train split is the other 21 (7,225 scored frames). Trackers are limited to the parameters of the frozen SAM2.1 Hiera-L checkpoint (224.45M). Reference numbers in 'results' are the paper's own VOT2022 unsupervised average overlap (Table 3, all 62 sequences, so the gym's 41-sequence test is a subset); the paper's other numbers on related protocols are kept under '_paper_numbers' for context only.",
       "weight": 1.0,
       "primary_metric": "quality",
       "metrics": {
         "quality": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean target-mask IoU across the scored frames."
-        },
-        "distractor_phase_quality": {
-          "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Mean target-mask IoU on later frames where distractor drift and re-detection failures are most likely."
-        },
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean IoU over frames where the tracker predicts any overlap with the target."
+          "description": "Average overlap: per-frame mask IoU with the ground truth (a target-absent frame counts 1 if the prediction is empty, else 0), averaged over all frames after the first within a sequence, then over sequences."
         },
         "robustness": {
           "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Fraction of scored frames with nonzero target overlap."
+          "coefficient": 0.5,
+          "description": "Fraction of target-present frames that are tracked (IoU >= 0.1, the VOT failure threshold), averaged over sequences."
         },
-        "normalized_center_error": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean centroid distance between predicted and target masks, normalized by image diagonal."
-        },
-        "area_ratio_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean absolute mask-area error relative to the target area, capped to limit outlier dominance."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Declared model parameter count in millions; methods over the tiny-model budget are rejected by the slice evaluators."
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean IoU over the tracked frames (IoU >= 0.1) of each sequence, averaged over sequences. Constraint side of the claim: robustness gains should not cost segmentation accuracy."
         }
       },
       "results": {
-        "SAM2p1_T_no_DRM": {
-          "type": "baseline",
-          "quality": 0.600,
-          "accuracy": 0.697,
-          "robustness": 0.848,
-          "param_count_M": 39.0
+        "SAM2p1_L": {
+          "type": "baseline"
         },
-        "DAM4SAM_T_synthetic": {
+        "DAM4SAM_L": {
           "type": "proposed",
-          "quality": 0.642,
-          "accuracy": 0.695,
-          "robustness": 0.907,
-          "param_count_M": 39.0
+          "quality": 0.792
         }
+      },
+      "_paper_numbers": {
+        "_note": "Paper values on protocols/datasets that differ from this gym (kept for context, not targets).",
+        "_vot2022_unsupervised_AO_table3": {"DAM4SAM_L_3RAM_3DRM": 0.792, "2RAM_2DRM": 0.781, "4RAM_4DRM": 0.749, "6RAM_3DRM": 0.759},
+        "_vot2022_anchor_based_table6": {"SAM2p1_L": {"EAO": 0.692, "accuracy": 0.779, "robustness": 0.946}, "DAM4SAM_L": {"EAO": 0.753, "accuracy": 0.800, "robustness": 0.969}},
+        "_didi_vots_table4": {"SAM2p1_L": {"quality": 0.649, "accuracy": 0.720, "robustness": 0.887}, "DAM4SAM_L": {"quality": 0.694, "accuracy": 0.727, "robustness": 0.944}},
+        "_didi_ablation_table2": {"SAM2p1": 0.649, "SAM2p1_PRES": 0.665, "SAM2p1_delta5": 0.667, "DRM1": 0.672, "DRM2": 0.644, "DAM4SAM": 0.694},
+        "_didi_model_size_table13_quality": {"SAM_T": 0.600, "D4S_T": 0.642, "SAM_S": 0.630, "D4S_S": 0.668, "SAM_B": 0.624, "D4S_B": 0.664, "SAM_L": 0.649, "D4S_L": 0.694},
+        "_param_count_M_table13": {"T": 39, "S": 46, "B": 81, "L": 224}
       }
     }
   }

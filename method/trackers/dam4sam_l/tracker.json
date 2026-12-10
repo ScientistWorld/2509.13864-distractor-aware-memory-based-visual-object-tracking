@@ -1,0 +1,6 @@
+{
+  "name": "DAM4SAM_L",
+  "description": "DAM4SAM (distractor-aware memory, RAM + DRM) on frozen SAM2.1 Hiera-L. Reference method.",
+  "command": ["python", "method/track.py", "--variant", "dam4sam", "--model", "sam21pp-L"],
+  "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt"]
+}
