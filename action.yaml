@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Redteam audit: reference seeds, no-DRM weaker variant, larger-backbone variants, and CPU shortcut checks, each followed by the hidden test (redteam/run_all.sh)."
+notes: "Redteam job 2: rerun CPU shortcut checks cleanly (fixed -Infinity arg bug) + off-test DRM generalization check on jittered synthetic videos (T and L backbones)."

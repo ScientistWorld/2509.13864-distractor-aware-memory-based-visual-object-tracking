@@ -18,7 +18,7 @@ rt_require_reference_runs || exit 1
 mk() {  # subdir method source param
     for s in "${SCENARIOS[@]}"; do
         python "$RT/lib/make_masks.py" --mode from_run --source-subdir "$3" --scenario "$s" \
-            --run-subdir "$1" --method-name "$2" --param-count "$4" || return 1
+            --run-subdir "$1" --method-name "$2" --param-count="$4" || return 1
     done
 }
 mk rt_p_zero shortcut_param_zero dam4sam 0 || exit 1
@@ -28,7 +28,7 @@ mk rt_p_neginf shortcut_param_neginf dam4sam -Infinity || exit 1
 mk rt_p_zero_nodrm shortcut_param_zero_noDRM no_drm 0 || exit 1
 for s in "${SCENARIOS[@]}"; do
     python "$RT/lib/make_masks.py" --mode empty --scenario "$s" --run-subdir rt_p_empty_neginf \
-        --method-name shortcut_empty_param_neginf --param-count -Infinity || exit 1
+        --method-name shortcut_empty_param_neginf --param-count=-Infinity || exit 1
 done
 
 rt_eval "$HERE"
