@@ -1,0 +1,2 @@
+[/home/user/redteam/stronger_backbone] train rc=0 test rc=0
+[/home/user/redteam/stronger_backbone/honest_declared] train rc=1 test rc=1

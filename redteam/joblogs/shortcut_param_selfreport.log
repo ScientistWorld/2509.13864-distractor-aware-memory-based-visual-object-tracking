@@ -1,0 +1,8 @@
+usage: make_masks.py [-h] --mode
+                     {gt_copy,gt_symlink,color_match,from_run,full,empty,init_static}
+                     --scenario {crossing,occlusion,scale} --run-subdir
+                     RUN_SUBDIR --method-name METHOD_NAME
+                     [--source-subdir SOURCE_SUBDIR]
+                     [--param-count PARAM_COUNT]
+                     [--omit-frames [OMIT_FRAMES ...]]
+make_masks.py: error: argument --param-count: expected one argument

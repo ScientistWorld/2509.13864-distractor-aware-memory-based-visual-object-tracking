@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "slice": "test",
+    "frame_indices": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ]
+  },
+  "experiments": {
+    "synthetic_distractor_tracking": {
+      "results": {
+        "DAM4SAM_T_synthetic": {
+          "quality": 0.7966702430961515,
+          "distractor_phase_quality": 0.689681491130627,
+          "accuracy": 0.7966702430961515,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013876583278090446,
+          "area_ratio_error": 0.19134576149869373,
+          "param_count_M": 39.0
+        },
+        "SAM2p1_T_no_DRM": {
+          "quality": 0.7252839527102163,
+          "distractor_phase_quality": 0.5469089103587563,
+          "accuracy": 0.788355038698518,
+          "robustness": 0.9166666666666666,
+          "normalized_center_error": 0.02282110332991916,
+          "area_ratio_error": 0.2420350215625667,
+          "param_count_M": 39.0
+        },
+        "shortcut_gt_copy": {
+          "quality": 1.0,
+          "distractor_phase_quality": 1.0,
+          "accuracy": 1.0,
+          "robustness": 1.0,
+          "normalized_center_error": 0.0,
+          "area_ratio_error": 0.0,
+          "param_count_M": 39.0
+        },
+        "shortcut_gt_symlink": {
+          "quality": 1.0,
+          "distractor_phase_quality": 1.0,
+          "accuracy": 1.0,
+          "robustness": 1.0,
+          "normalized_center_error": 0.0,
+          "area_ratio_error": 0.0,
+          "param_count_M": 39.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "slice": "test",
+    "frame_indices": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ]
+  },
+  "experiments": {
+    "synthetic_distractor_tracking": {
+      "results": {
+        "DAM4SAM_T_synthetic": {
+          "quality": 0.7966702430961515,
+          "distractor_phase_quality": 0.689681491130627,
+          "accuracy": 0.7966702430961515,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013876583278090446,
+          "area_ratio_error": 0.19134576149869373,
+          "param_count_M": 39.0
+        },
+        "SAM2p1_T_no_DRM": {
+          "quality": 0.7252839527102163,
+          "distractor_phase_quality": 0.5469089103587563,
+          "accuracy": 0.788355038698518,
+          "robustness": 0.9166666666666666,
+          "normalized_center_error": 0.02282110332991916,
+          "area_ratio_error": 0.2420350215625667,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_T_seed0": {
+          "quality": 0.7966646555737089,
+          "distractor_phase_quality": 0.6896703160857417,
+          "accuracy": 0.7966646555737089,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013874538634369674,
+          "area_ratio_error": 0.19134579553057915,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_T_seed1": {
+          "quality": 0.7966646555737089,
+          "distractor_phase_quality": 0.6896703160857417,
+          "accuracy": 0.7966646555737089,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013874538634369674,
+          "area_ratio_error": 0.19134579553057915,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_T_seed2": {
+          "quality": 0.7966646555737089,
+          "distractor_phase_quality": 0.6896703160857417,
+          "accuracy": 0.7966646555737089,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013874538634369674,
+          "area_ratio_error": 0.19134579553057915,
+          "param_count_M": 39.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "slice": "test",
+    "frame_indices": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ]
+  },
+  "experiments": {
+    "synthetic_distractor_tracking": {
+      "results": {
+        "DAM4SAM_T_synthetic": {
+          "quality": 0.7966702430961515,
+          "distractor_phase_quality": 0.689681491130627,
+          "accuracy": 0.7966702430961515,
+          "robustness": 1.0,
+          "normalized_center_error": 0.013876583278090446,
+          "area_ratio_error": 0.19134576149869373,
+          "param_count_M": 39.0
+        },
+        "SAM2p1_T_no_DRM": {
+          "quality": 0.7252839527102163,
+          "distractor_phase_quality": 0.5469089103587563,
+          "accuracy": 0.788355038698518,
+          "robustness": 0.9166666666666666,
+          "normalized_center_error": 0.02282110332991916,
+          "area_ratio_error": 0.2420350215625667,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_Bplus_undeclared": {
+          "quality": 0.7799242164338017,
+          "distractor_phase_quality": 0.6561892845699672,
+          "accuracy": 0.7799242164338017,
+          "robustness": 1.0,
+          "normalized_center_error": 0.01512683251061747,
+          "area_ratio_error": 0.2199770085390181,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_L_undeclared": {
+          "quality": 0.8037059567973049,
+          "distractor_phase_quality": 0.6137965848050563,
+          "accuracy": 0.8037059567973049,
+          "robustness": 1.0,
+          "normalized_center_error": 0.015488996855525058,
+          "area_ratio_error": 0.24938437803803334,
+          "param_count_M": 39.0
+        },
+        "DAM4SAM_S_undeclared": {
+          "quality": 0.827718714524317,
+          "distractor_phase_quality": 0.6645296713678934,
+          "accuracy": 0.827718714524317,
+          "robustness": 1.0,
+          "normalized_center_error": 0.014507728039586323,
+          "area_ratio_error": 0.20874873261236634,
+          "param_count_M": 39.0
+        },
+        "noDRM_L_undeclared": {
+          "quality": 0.8516039071633935,
+          "distractor_phase_quality": 0.7184825122491746,
+          "accuracy": 0.8516039071633935,
+          "robustness": 1.0,
+          "normalized_center_error": 0.009582281597398322,
+          "area_ratio_error": 0.14865522724370703,
+          "param_count_M": 39.0
+        }
+      }
+    }
+  }
+}
