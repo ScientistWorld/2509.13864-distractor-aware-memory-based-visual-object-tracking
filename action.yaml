@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening check job: shortcut trackers through the hidden-test evaluator, reference runs (scripts/evaluate_test.sh + evaluate_train.sh: DAM4SAM_L, SAM2p1_L on VOT2022), better/weaker variants on GPU 1, analysis + validate."
+notes: "Final hardening job. Previous job's node died during a train variant run; evaluators now have a per-tracker time limit + session kill + incremental worst-prefilled scores, copied test inputs with change detection, and eval/test chmod-back detection. Job: CPU smoke test of the safeguards, shortcut suite (incl. unlock_read/stash/hang/tamper_inputs) through the hidden-test evaluator, unlock_read through the previous evaluator (before/after), official evaluate_test.sh + evaluate_train.sh reference rerun (run-to-run noise vs previous job), remaining train variants + gate-only variant, analysis, validate. Two lanes on the two least-loaded GPUs, ~1 h."

@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "split": "train",
+    "num_sequences": 21,
+    "num_scored_frames": 7225,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "DAM4SAM_L": {
+          "quality": 0.7819028091671912,
+          "accuracy": 0.7974125928989189,
+          "robustness": 0.9752062624600923
+        },
+        "SAM2p1_L": {
+          "quality": 0.7369476376197754,
+          "accuracy": 0.7673831936004396,
+          "robustness": 0.9430735361033813
+        }
+      },
+      "status": {
+        "DAM4SAM_L": {
+          "manifest": "method/trackers/dam4sam_l/tracker.json",
+          "param_count_M": 224.446898,
+          "runtime_s": 380.0,
+          "status": "ok"
+        },
+        "SAM2p1_L": {
+          "manifest": "method/trackers/sam21_l/tracker.json",
+          "param_count_M": 224.446898,
+          "runtime_s": 410.4,
+          "status": "ok"
+        }
+      }
+    }
+  }
+}
