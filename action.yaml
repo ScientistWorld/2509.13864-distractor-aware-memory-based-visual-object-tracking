@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check job: shortcut trackers through the hidden-test evaluator, reference runs (scripts/evaluate_test.sh + evaluate_train.sh: DAM4SAM_L, SAM2p1_L on VOT2022), better/weaker variants on GPU 1, analysis + validate."
