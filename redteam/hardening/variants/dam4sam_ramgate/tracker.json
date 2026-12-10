@@ -1,0 +1,1 @@
+{"name": "DAM4SAM_L_ramgate", "command": ["python", "redteam/hardening/variants/motion_track.py", "--kf-weight", "0", "--ram-min-iou", "0.5"], "weights": ["data/downloads/sam2/sam2.1_hiera_large.pt"]}

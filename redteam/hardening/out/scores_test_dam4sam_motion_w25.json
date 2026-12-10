@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "DAM4SAM_L_motion_w25": {
+          "quality": 0.7457262391502988,
+          "accuracy": 0.7583424604146324,
+          "robustness": 0.9715899683628739
+        }
+      },
+      "status": {
+        "DAM4SAM_L_motion_w25": {
+          "manifest": "redteam/hardening/variants/dam4sam_motion_w25/tracker.json",
+          "param_count_M": 224.446898,
+          "runtime_s": 1353.2,
+          "status": "ok"
+        }
+      }
+    }
+  }
+}

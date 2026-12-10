@@ -26,7 +26,13 @@ The tracker must write `OUT/<seq>/<frame stem>.png` (same size as the frame,
 non-zero = target) for every frame after the first, as regular files. Sequence
 names are opaque; on the hidden test they are anonymised. The command must
 process frames causally and must not read anything outside `IN` that depends on
-the test sequences.
+the test sequences. `IN` is a read-only copy: treat it as read-only (no writes,
+no permission changes, no new files).
+
+Each command has a wall-clock limit of 2 hours per evaluation run
+(`--tracker-timeout SECONDS` changes it). When the command returns, or the
+limit is reached, every process it started in its session is killed; masks are
+read only after that.
 
 `weights` lists every learned-weight file the tracker loads. The evaluator counts
 their tensor elements itself (`.pt/.pth/.ckpt/.bin` via `torch.load`,
@@ -62,8 +68,16 @@ All three are higher-is-better and lie in [0, 1].
 ## Failures
 
 A tracker whose manifest is invalid, whose declared weights are missing or over
-the budget, whose command exits non-zero, or that leaves any frame without a
-valid mask (missing file, wrong size, symlink) gets the worst value (0) for
-every metric. Other trackers are still scored. Each tracker's status, measured
-parameter count and runtime are recorded under `status` in the score files;
-only `results` is ranked.
+the budget, whose command exits non-zero or runs past the time limit, that
+changes its inputs, or that leaves any frame without a valid mask (missing
+file, wrong size, symlink) gets the worst value (0) for every metric. Other
+trackers are still scored. On the hidden test, a tracker that changes the
+evaluator's directory (`eval/test/`, e.g. its permissions) while running is
+failed, and the trackers after it in that run are not evaluated (they could
+read whatever it exposed) and also get the worst values.
+
+The score file is rewritten after every tracker; trackers not evaluated yet are
+listed as failed with worst values, and `metadata.complete` becomes `true` only
+when the run finished. Each tracker's status, measured parameter count and
+runtime are recorded under `status` in the score files; only `results` is
+ranked.

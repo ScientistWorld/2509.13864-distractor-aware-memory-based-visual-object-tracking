@@ -91,6 +91,40 @@ def main(out_dir: str) -> None:
                         "better": better, "worse": worse, "tied": len(diff) - better - worse}
                     lines.append(f"| {name} | {m} | {diff.mean():+.4f} | {se:.4f} | [{lo:+.4f}, {hi:+.4f}] | {better} / {worse} / {len(diff) - better - worse} |")
             lines.append("")
+    # Run-to-run reproducibility of the stored reference rows: this job vs an
+    # earlier job (out/run2/), same code paths for the trackers, other node/time.
+    lines += ["## Run-to-run noise of the reference rows (this run vs out/run2/)", "",
+              "| split | method | metric | run2 | this run | diff | per-seq mean abs diff | per-seq max abs diff | seqs changed |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for split in ("test", "train"):
+        old = load(out / "run2" / f"details_{split}_reference.json") or {}
+        new = load(out / f"details_{split}_reference.json") or {}
+        for name in sorted(set(old) & set(new)):
+            for m in metrics:
+                a_ = np.array([old[name][q][m] for q in sorted(old[name])])
+                b_ = np.array([new[name][q][m] for q in sorted(old[name])])
+                d = b_ - a_
+                report.setdefault("run_to_run", {}).setdefault(split, {}).setdefault(name, {})[m] = {
+                    "run2": float(a_.mean()), "this": float(b_.mean()), "diff": float(d.mean()),
+                    "seq_mean_abs": float(np.abs(d).mean()), "seq_max_abs": float(np.abs(d).max()),
+                    "seqs_changed": int((np.abs(d) > 1e-9).sum())}
+                lines.append(f"| {split} | {name} | {m} | {a_.mean():.4f} | {b_.mean():.4f} | {d.mean():+.5f} | "
+                             f"{np.abs(d).mean():.5f} | {np.abs(d).max():.5f} | {int((np.abs(d) > 1e-9).sum())}/{len(d)} |")
+    lines.append("")
+
+    # Before/after for shortcuts that needed an evaluator fix (old evaluator kept
+    # in redteam/hardening/before/).
+    for f in sorted(out.glob("before_test_*.json")):
+        d = load(f)
+        exp = d["experiments"][EXP]
+        lines += [f"## Before the fix: {f.name} (previous evaluator)", ""]
+        for name, vals in exp["results"].items():
+            st = exp.get("status", {}).get(name, {})
+            after = rows["test"].get(name)
+            lines.append(f"- `{name}` before: {st.get('status')} {json.dumps(vals)}; after: "
+                         f"{status['test'].get(name, {}).get('status')} {json.dumps(after)}")
+        lines.append("")
+
     for split in ("test", "train"):
         for name, st in sorted(status[split].items()):
             if st.get("status") != "ok":

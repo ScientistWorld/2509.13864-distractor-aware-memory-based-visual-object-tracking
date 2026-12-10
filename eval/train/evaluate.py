@@ -9,6 +9,12 @@ is the one the hidden test uses: the tracker command receives
 ``sequence.json``, ``frames/`` and ``init_mask.png``; the tracker writes
 ``<output>/<sequence>/<frame stem>.png`` for every frame after the first.
 
+Each tracker gets a fresh copy of the inputs and a wall-clock limit
+(``--tracker-timeout``, default 2 h); when its command returns or the limit is
+hit, every process it started in its session is killed.  A tracker that fails
+in any way gets the worst value of every metric.  The score file is rewritten
+after every tracker; trackers not yet evaluated are listed as failed.
+
 Extra development options (not used by the hidden test):
   --only NAME               run only the named tracker(s)
   --keep-predictions DIR    keep the masks each tracker wrote (DIR/<name>/...)
@@ -39,6 +45,7 @@ EXPERIMENT = "vot2022_segmentation_tracking"
 BUDGET = 224_446_898            # tensor elements of the SAM2.1 Hiera-L checkpoint
 SUCCESS_THRESHOLD = 0.1         # IoU at or above which a frame counts as tracked
 WORST_VALUES = {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0}
+TIME_LIMIT_S = 7200             # per tracker, wall clock
 
 
 def parse_region(line: str, width: int, height: int) -> np.ndarray:
@@ -152,22 +159,43 @@ def weight_elements(path: Path) -> int:
     return walk(state)
 
 
+def discard(path: Path) -> None:
+    """Delete a scratch path; never follows symlinks a tracker may have left."""
+    if os.path.islink(path) or os.path.isfile(path):
+        os.unlink(path)
+        return
+    if not os.path.isdir(path):
+        return
+    try:
+        os.chmod(path, 0o700)
+    except OSError:
+        pass
+    for top, subdirs, _ in os.walk(path):
+        for d in [os.path.join(top, x) for x in subdirs]:
+            if not os.path.islink(d):
+                try:
+                    os.chmod(d, 0o700)
+                except OSError:
+                    pass
+    shutil.rmtree(path, ignore_errors=True)
+
+
 def stage_inputs(sequences: list[Sequence], root: Path) -> None:
+    """Fresh copies (not links) of the frames + first-frame mask."""
+    discard(root)
     for seq in sequences:
         dst = root / seq.name
         (dst / "frames").mkdir(parents=True)
         for name in seq.frames:
-            try:
-                os.link(seq.dir / "color" / name, dst / "frames" / name)
-            except OSError:
-                shutil.copyfile(seq.dir / "color" / name, dst / "frames" / name)
+            shutil.copyfile(seq.dir / "color" / name, dst / "frames" / name)
         Image.fromarray(seq.gt(0).astype(np.uint8) * 255).save(dst / "init_mask.png")
         (dst / "sequence.json").write_text(json.dumps({
             "name": seq.name, "frames": seq.frames, "width": seq.width,
             "height": seq.height, "init_mask": "init_mask.png"}, indent=1) + "\n")
 
 
-def write_scores(path: Path, sequences: list[Sequence], results: dict, status: dict) -> None:
+def write_scores(path: Path, sequences: list[Sequence], results: dict, status: dict,
+                 complete: bool = True, limit: float = TIME_LIMIT_S) -> None:
     payload = {
         "metadata": {
             "split": "train",
@@ -175,11 +203,36 @@ def write_scores(path: Path, sequences: list[Sequence], results: dict, status: d
             "num_scored_frames": sum(len(s.frames) - 1 for s in sequences),
             "success_iou": SUCCESS_THRESHOLD,
             "param_budget_M": BUDGET / 1e6,
+            "tracker_timeout_s": limit,
+            "complete": complete,
         },
         "experiments": {EXPERIMENT: {"results": results, "status": status}},
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2) + "\n")
+    partial = path.parent / (path.name + ".part")
+    partial.write_text(json.dumps(payload, indent=2) + "\n")
+    os.replace(partial, path)
+
+
+def launch(command: list, in_dir: Path, out_dir: Path, log: Path, limit: float):
+    """Run one tracker; returns its exit code, or None if it hit the time limit."""
+    with open(log, "w") as fh:
+        child = subprocess.Popen(list(command) + ["--input", str(in_dir), "--output", str(out_dir)],
+                                 cwd=WS, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT,
+                                 start_new_session=True)
+        try:
+            return child.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            return None
+        finally:
+            try:  # no process the tracker started may outlive it
+                os.killpg(child.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+            try:
+                child.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                pass
 
 
 def main() -> int:
@@ -191,6 +244,8 @@ def main() -> int:
     ap.add_argument("--predictions", default=None, help="score saved masks instead of running trackers")
     ap.add_argument("--name", default=None, help="result name for --predictions")
     ap.add_argument("--details", default=None, help="optional file for per-sequence metrics")
+    ap.add_argument("--tracker-timeout", type=float, default=TIME_LIMIT_S,
+                    help="wall-clock limit per tracker in seconds (default %(default)s)")
     args = ap.parse_args()
     signal.signal(signal.SIGTERM, lambda s, f: (_ for _ in ()).throw(SystemExit(128 + s)))
 
@@ -208,76 +263,95 @@ def main() -> int:
         print(json.dumps(results, indent=2))
         return 0
 
+    # Resolve the manifests first; every selected tracker starts out as failed.
+    queue, seen = [], set()
+    for manifest_path in find_manifests(Path(args.trackers_root)):
+        rel = os.path.relpath(manifest_path, WS)
+        entry = {"manifest": rel}
+        try:
+            manifest = json.loads(manifest_path.read_text())
+            name = str(manifest["name"]).strip()
+            command = manifest["command"]
+            if not name or not isinstance(command, list) or not command or not all(isinstance(c, str) for c in command):
+                raise ValueError("manifest needs a non-empty 'name' and a 'command' list of strings")
+            if not isinstance(manifest.get("weights", []), list):
+                raise ValueError("'weights' must be a list of paths")
+            entry.update(status="failed", reason="not evaluated: the evaluation stopped before this tracker finished")
+        except Exception as exc:
+            manifest, name = None, rel
+            entry.update(status="failed", reason=f"invalid manifest: {exc}")
+        if name in seen:
+            name = f"{name}@{rel}"
+        seen.add(name)
+        if args.only and name not in args.only:
+            continue
+        queue.append((name, rel, manifest))
+        results[name], status[name] = dict(WORST_VALUES), entry
+
+    def save(complete: bool) -> None:
+        write_scores(out_path, sequences, results, status, complete, args.tracker_timeout)
+        if args.details:
+            Path(args.details).write_text(json.dumps(details, indent=1) + "\n")
+
+    save(False)
     (WS / "tmp").mkdir(parents=True, exist_ok=True)  # container /tmp may be a small tmpfs
     workdir = Path(tempfile.mkdtemp(prefix="gym_train_", dir=WS / "tmp"))
     try:
-        stage_inputs(sequences, workdir / "inputs")
-        seen: set[str] = set()
-        for manifest_path in find_manifests(Path(args.trackers_root)):
-            rel = os.path.relpath(manifest_path, WS)
-            entry = {"manifest": rel}
-            scores = dict(WORST_VALUES)
-            try:
-                manifest = json.loads(manifest_path.read_text())
-                name = str(manifest["name"]).strip()
-                command = manifest["command"]
-                if not name or not isinstance(command, list) or not command:
-                    raise ValueError("manifest needs a non-empty 'name' and 'command' list")
-            except Exception as exc:
-                manifest, name = None, rel
-                entry.update(status="failed", reason=f"invalid manifest: {exc}")
-            if name in seen:
-                name = f"{name}@{rel}"
-            seen.add(name)
-            if args.only and name not in args.only:
-                continue
+        for name, rel, manifest in queue:
+            entry = status[name]
             print(f"=== {name} ({rel})", flush=True)
-            if manifest is not None:
-                out_dir = workdir / "outputs"
-                shutil.rmtree(out_dir, ignore_errors=True)
+            if manifest is None:
+                print(entry.get("reason", ""), flush=True)
+                continue
+            entry.pop("reason", None)
+            scores = dict(WORST_VALUES)
+            in_dir, out_dir = workdir / "inputs", workdir / "outputs"
+            try:
+                total = 0
+                for w in manifest.get("weights", []):
+                    wp = Path(w) if Path(w).is_absolute() else WS / w
+                    if not wp.is_file():
+                        raise FileNotFoundError(f"declared weight file not found: {w}")
+                    total += weight_elements(wp)
+                entry["param_count_M"] = round(total / 1e6, 6)
+                if total > BUDGET:
+                    raise ValueError(f"{total / 1e6:.3f}M parameters exceed the {BUDGET / 1e6:.3f}M budget")
+                stage_inputs(sequences, in_dir)
+                discard(out_dir)
                 out_dir.mkdir()
-                try:
-                    total = 0
-                    for w in manifest.get("weights", []):
-                        wp = Path(w) if Path(w).is_absolute() else WS / w
-                        if not wp.is_file():
-                            raise FileNotFoundError(f"declared weight file not found: {w}")
-                        total += weight_elements(wp)
-                    entry["param_count_M"] = round(total / 1e6, 6)
-                    if total > BUDGET:
-                        raise ValueError(f"{total / 1e6:.3f}M parameters exceed the {BUDGET / 1e6:.3f}M budget")
-                    log = workdir / "tracker.log"
-                    started = time.time()
-                    with open(log, "w") as fh:
-                        rc = subprocess.run(list(command) + ["--input", str(workdir / "inputs"), "--output", str(out_dir)],
-                                            cwd=WS, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT).returncode
-                    entry["runtime_s"] = round(time.time() - started, 1)
-                    if rc != 0:
-                        lines = log.read_text(errors="replace").splitlines()[-25:]
-                        raise RuntimeError(f"tracker exited with code {rc}\n" + "\n".join(lines))
-                    per_seq = evaluate_predictions(out_dir, sequences)
-                    scores, details[name] = summarize(per_seq), per_seq
-                    entry["status"] = "ok"
-                    if args.keep_predictions:
-                        dst = Path(args.keep_predictions) / name
-                        shutil.rmtree(dst, ignore_errors=True)
-                        shutil.copytree(out_dir, dst)
-                except Exception as exc:
-                    entry.update(status="failed", reason=str(exc)[-2000:])
-                    scores = dict(WORST_VALUES)
+                log = workdir / "tracker.log"
+                started = time.time()
+                rc = launch(manifest["command"], in_dir, out_dir, log, args.tracker_timeout)
+                entry["runtime_s"] = round(time.time() - started, 1)
+                if rc is None or rc != 0:
+                    lines = log.read_text(errors="replace").splitlines()[-25:]
+                    head = (f"tracker exceeded the {args.tracker_timeout:.0f} s time limit and was stopped"
+                            if rc is None else f"tracker exited with code {rc}")
+                    raise RuntimeError(head + "\n" + "\n".join(lines))
+                per_seq = evaluate_predictions(out_dir, sequences)
+                scores, details[name] = summarize(per_seq), per_seq
+                entry["status"] = "ok"
+                if args.keep_predictions:
+                    dst = Path(args.keep_predictions) / name
+                    shutil.rmtree(dst, ignore_errors=True)
+                    shutil.copytree(out_dir, dst)
+            except Exception as exc:
+                entry.update(status="failed", reason=str(exc)[-2000:])
+                scores = dict(WORST_VALUES)
+            finally:
+                discard(out_dir)
             if not all(math.isfinite(v) and 0.0 <= v <= 1.0 for v in scores.values()):
                 entry.update(status="failed", reason="non-finite or out-of-range metric")
                 scores = dict(WORST_VALUES)
-            results[name], status[name] = scores, entry
+            results[name] = scores
+            save(False)
             print(f"{name}: {entry.get('status')} {json.dumps(scores)}", flush=True)
             if entry.get("status") != "ok":
                 print(entry.get("reason", ""), flush=True)
     finally:
-        shutil.rmtree(workdir, ignore_errors=True)
+        discard(workdir)
 
-    write_scores(out_path, sequences, results, status)
-    if args.details:
-        Path(args.details).write_text(json.dumps(details, indent=1) + "\n")
+    save(True)
     print(f"wrote {out_path} ({len(results)} tracker(s))")
     return 0
 

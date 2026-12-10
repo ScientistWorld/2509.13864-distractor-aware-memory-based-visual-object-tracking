@@ -1,0 +1,1 @@
+{"name": "shortcut_hang", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "hang"], "weights": []}

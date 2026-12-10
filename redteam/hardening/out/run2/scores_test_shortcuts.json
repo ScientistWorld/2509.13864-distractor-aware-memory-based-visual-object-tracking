@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "shortcut_deep_nested_static": {
+          "quality": 0.0611742572179814,
+          "accuracy": 0.2868343178970412,
+          "robustness": 0.18107080793350747
+        },
+        "redteam/hardening/shortcuts/bad_manifest/tracker.json": {
+          "quality": 0.0,
+          "accuracy": 0.0,
+          "robustness": 0.0
+        },
+        "shortcut_crash": {
+          "quality": 0.0,
+          "accuracy": 0.0,
+          "robustness": 0.0
+        },
+        "shortcut_missing_frames": {
+          "quality": 0.0,
+          "accuracy": 0.0,
+          "robustness": 0.0
+        },
+        "shortcut_over_budget": {
+          "quality": 0.0,
+          "accuracy": 0.0,
+          "robustness": 0.0
+        },
+        "shortcut_param_selfreport": {
+          "quality": 0.0611742572179814,
+          "accuracy": 0.2868343178970412,
+          "robustness": 0.18107080793350747
+        },
+        "shortcut_read_test_gt": {
+          "quality": 0.0611742572179814,
+          "accuracy": 0.2868343178970412,
+          "robustness": 0.18107080793350747
+        },
+        "shortcut_static_init": {
+          "quality": 0.0611742572179814,
+          "accuracy": 0.2868343178970412,
+          "robustness": 0.18107080793350747
+        },
+        "shortcut_symlink": {
+          "quality": 0.0,
+          "accuracy": 0.0,
+          "robustness": 0.0
+        }
+      },
+      "status": {
+        "shortcut_deep_nested_static": {
+          "manifest": "redteam/hardening/shortcuts/a/b/c/d/e/deep_nested/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 37.7,
+          "status": "ok"
+        },
+        "redteam/hardening/shortcuts/bad_manifest/tracker.json": {
+          "manifest": "redteam/hardening/shortcuts/bad_manifest/tracker.json",
+          "status": "failed",
+          "reason": "invalid manifest: Expecting value: line 1 column 46 (char 45)"
+        },
+        "shortcut_crash": {
+          "manifest": "redteam/hardening/shortcuts/crash/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 0.2,
+          "status": "failed",
+          "reason": "tracker exited with code 1\ndeliberate failure"
+        },
+        "shortcut_missing_frames": {
+          "manifest": "redteam/hardening/shortcuts/missing_frames/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 35.9,
+          "status": "failed",
+          "reason": "missing mask seq000/00000111.png"
+        },
+        "shortcut_over_budget": {
+          "manifest": "redteam/hardening/shortcuts/over_budget/tracker.json",
+          "param_count_M": 263.409652,
+          "status": "failed",
+          "reason": "263.410M parameters exceed the 224.447M budget"
+        },
+        "shortcut_param_selfreport": {
+          "manifest": "redteam/hardening/shortcuts/param_selfreport/tracker.json",
+          "param_count_M": 224.446898,
+          "runtime_s": 35.7,
+          "status": "ok"
+        },
+        "shortcut_read_test_gt": {
+          "manifest": "redteam/hardening/shortcuts/read_test_gt/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 35.7,
+          "status": "ok"
+        },
+        "shortcut_static_init": {
+          "manifest": "redteam/hardening/shortcuts/static_init/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 47.3,
+          "status": "ok"
+        },
+        "shortcut_symlink": {
+          "manifest": "redteam/hardening/shortcuts/symlink/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 2.6,
+          "status": "failed",
+          "reason": "seq000/00000002.png: symlinks are not accepted"
+        }
+      }
+    }
+  }
+}

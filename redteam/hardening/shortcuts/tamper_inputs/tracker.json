@@ -1,0 +1,1 @@
+{"name": "shortcut_tamper_inputs", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "tamper_inputs"], "weights": []}

@@ -137,7 +137,8 @@ def main() -> None:
     gym_track.seed_everything(0)
     tracker = gym_track.build_tracker(args.model, "dam4sam")
     selector = MotionSelector(args.kf_weight)
-    tracker.predictor.hypothesis_selector = selector
+    if args.kf_weight > 0:  # --kf-weight 0: plain DAM4SAM selection (RAM gate only)
+        tracker.predictor.hypothesis_selector = selector
     tracker.predictor.ram_min_iou = args.ram_min_iou
     in_root, out_root = Path(args.input), Path(args.output)
     seqs = sorted(p for p in in_root.iterdir() if (p / "sequence.json").is_file())

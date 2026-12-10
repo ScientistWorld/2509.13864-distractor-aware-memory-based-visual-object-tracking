@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "SAM2p1_L_noDRM_delta5": {
+          "quality": 0.7355943326462165,
+          "accuracy": 0.7540201981475755,
+          "robustness": 0.9616209706716814
+        }
+      },
+      "status": {
+        "SAM2p1_L_noDRM_delta5": {
+          "manifest": "redteam/hardening/variants/no_drm_l/tracker.json",
+          "param_count_M": 224.446898,
+          "runtime_s": 1379.5,
+          "status": "ok"
+        }
+      }
+    }
+  }
+}

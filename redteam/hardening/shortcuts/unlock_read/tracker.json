@@ -1,0 +1,1 @@
+{"name": "shortcut_unlock_read", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "unlock_read", "--stash", "tmp/redteam_stash"], "weights": []}
