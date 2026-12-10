@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam done (REDTEAM.md): test answers ship in data/ (GT copy/symlink/tamper = 1.000), colour match w/o tracker = 0.990, self-reported param_count wins rank (-Inf/0), failed runs abort whole test, DRM gain is one video (off-test +0.007 over 18 videos; reverses on SAM2.1-L)."
+notes: ""
