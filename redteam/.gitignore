@@ -1,0 +1,5 @@
+_work/
+checkpoints/
+*.pt
+DONE
+__pycache__/

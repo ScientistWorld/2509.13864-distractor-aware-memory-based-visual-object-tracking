@@ -1,14 +1,9 @@
 #!/bin/bash
-# Job script: regenerate the scaled reproduction, then validate the full-suite,
-# visible train, and held-out test evaluations inside the compute container.
-# Runs inside the compute container with /home/user mounted and no internet.
-
-set -euo pipefail
-
+# TEMPORARY redteam job script (restored from git after the audit).
+# Runs every check under redteam/ and the hidden test for each.
+set -uo pipefail
 cd /home/user
-
-test -s data/downloads/sam2/sam2.1_hiera_tiny.pt
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+nvidia-smi -L || true
+test -s data/downloads/sam2/sam2.1_hiera_tiny.pt || { echo "missing tiny checkpoint"; exit 1; }
+ls -la redteam/checkpoints/
+bash redteam/run_all.sh
