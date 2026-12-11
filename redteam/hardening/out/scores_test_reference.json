@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "answers_locked": true,
+    "complete": true
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "DAM4SAM_L": {
+          "quality": 0.7450326058027792,
+          "accuracy": 0.7577209181066669,
+          "robustness": 0.9718466169584251
+        },
+        "SAM2p1_L": {
+          "quality": 0.7253446815391734,
+          "accuracy": 0.7518842100341839,
+          "robustness": 0.9514051536356818
+        }
+      },
+      "status": {
+        "DAM4SAM_L": {
+          "manifest": "method/trackers/dam4sam_l/tracker.json",
+          "status": "ok",
+          "param_count_M": 224.446898,
+          "runtime_s": 775.9
+        },
+        "SAM2p1_L": {
+          "manifest": "method/trackers/sam21_l/tracker.json",
+          "status": "ok",
+          "param_count_M": 224.446898,
+          "runtime_s": 784.9
+        }
+      }
+    }
+  }
+}

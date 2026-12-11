@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "split": "train",
+    "num_sequences": 21,
+    "num_scored_frames": 7225,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "complete": true
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "DAM4SAM_L_motion_ramgate": {
+          "quality": 0.7794158666621991,
+          "accuracy": 0.7955244065179438,
+          "robustness": 0.9743920834662334
+        }
+      },
+      "status": {
+        "DAM4SAM_L_motion_ramgate": {
+          "manifest": "redteam/hardening/variants/dam4sam_motion_ramgate/tracker.json",
+          "status": "ok",
+          "param_count_M": 224.446898,
+          "runtime_s": 428.8
+        }
+      }
+    }
+  }
+}

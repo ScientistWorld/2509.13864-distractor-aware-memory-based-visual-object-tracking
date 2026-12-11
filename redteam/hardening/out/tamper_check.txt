@@ -1,0 +1,3 @@
+tamper check: evaluator exit code 1 (non-zero expected); scores written: no
+    raise RuntimeError(f"ground truth of a test sequence does not match its checksum ({path})")
+RuntimeError: ground truth of a test sequence does not match its checksum (/home/user/tmp/evaltest_tamper/data/animal/groundtruth.txt)

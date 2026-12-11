@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "split": "train",
+    "num_sequences": 21,
+    "num_scored_frames": 7225,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "complete": true
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "SAM2p1_L_noDRM_delta5": {
+          "quality": 0.7506411273100531,
+          "accuracy": 0.7718342481607601,
+          "robustness": 0.9596436431092492
+        }
+      },
+      "status": {
+        "SAM2p1_L_noDRM_delta5": {
+          "manifest": "redteam/hardening/variants/no_drm_l/tracker.json",
+          "status": "ok",
+          "param_count_M": 224.446898,
+          "runtime_s": 456.2
+        }
+      }
+    }
+  }
+}

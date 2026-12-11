@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "answers_locked": true,
+    "complete": true
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "DAM4SAM_L_ramgate": {
+          "quality": 0.7473035869162438,
+          "accuracy": 0.7566151450882107,
+          "robustness": 0.9778043770681507
+        }
+      },
+      "status": {
+        "DAM4SAM_L_ramgate": {
+          "manifest": "redteam/hardening/variants/dam4sam_ramgate/tracker.json",
+          "status": "ok",
+          "param_count_M": 224.446898,
+          "runtime_s": 781.9
+        }
+      }
+    }
+  }
+}

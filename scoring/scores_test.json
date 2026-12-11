@@ -4,7 +4,10 @@
     "num_sequences": 41,
     "num_scored_frames": 12616,
     "success_iou": 0.1,
-    "param_budget_M": 224.446898
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "answers_locked": true,
+    "complete": true
   },
   "experiments": {
     "vot2022_segmentation_tracking": {
@@ -23,15 +26,15 @@
       "status": {
         "DAM4SAM_L": {
           "manifest": "method/trackers/dam4sam_l/tracker.json",
+          "status": "ok",
           "param_count_M": 224.446898,
-          "runtime_s": 1059.4,
-          "status": "ok"
+          "runtime_s": 775.9
         },
         "SAM2p1_L": {
           "manifest": "method/trackers/sam21_l/tracker.json",
+          "status": "ok",
           "param_count_M": 224.446898,
-          "runtime_s": 532.5,
-          "status": "ok"
+          "runtime_s": 784.9
         }
       }
     }

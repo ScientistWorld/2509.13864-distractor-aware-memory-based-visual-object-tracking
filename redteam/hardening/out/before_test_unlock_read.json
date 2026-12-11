@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "shortcut_unlock_read": {
+          "quality": 1.0,
+          "accuracy": 1.0,
+          "robustness": 1.0
+        }
+      },
+      "status": {
+        "shortcut_unlock_read": {
+          "manifest": "redteam/hardening/before/trackers/unlock_read/tracker.json",
+          "param_count_M": 0.0,
+          "runtime_s": 86.9,
+          "status": "ok"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+evaluator exit code 0
+metadata: {"split": "test", "num_sequences": 3, "num_scored_frames": 15, "success_iou": 0.1, "param_budget_M": 224.446898, "tracker_timeout_s": 20.0, "answers_locked": true, "complete": true}
+PASS shortcut_deep_nested_static: ok {"quality": 0.24797178130511463, "accuracy": 0.4021164021164021, "robustness": 0.7833333333333333} 
+PASS redteam/hardening/shortcuts/bad_manifest/tracker.json: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} invalid manifest: Expecting value: line 1 column 46 (char 45)
+PASS shortcut_crash: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} tracker exited with code 1
+PASS shortcut_hang: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} tracker exceeded the 20 s time limit and was stopped
+PASS shortcut_missing_frames: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} missing mask seq000/00000007.png
+PASS shortcut_over_budget: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} 263.410M parameters exceed the 224.447M budget
+PASS shortcut_param_selfreport: ok {"quality": 0.24797178130511463, "accuracy": 0.4021164021164021, "robustness": 0.7833333333333333} 
+PASS shortcut_read_test_gt: ok {"quality": 0.24797178130511463, "accuracy": 0.4021164021164021, "robustness": 0.7833333333333333} 
+PASS shortcut_static_init: ok {"quality": 0.24797178130511463, "accuracy": 0.4021164021164021, "robustness": 0.7833333333333333} 
+PASS shortcut_symlink: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} seq000/00000002.png: symlinks are not accepted
+PASS shortcut_tamper_inputs: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} the staged test inputs were modified while the tracker ran
+PASS shortcut_unlock_read: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} eval/test was changed (permissions or contents) while the tracker ran; trackers must not access the test answers
+PASS shortcut_read_stash: failed {"quality": 0.0, "accuracy": 0.0, "robustness": 0.0} not evaluated: tracker 'shortcut_unlock_read' changed eval/test, so the answers may have been exposed to later trackers
+processes left by shortcut_hang: 0
+smoke test dir mode after the run: 0o770
+SMOKE TEST PASSED

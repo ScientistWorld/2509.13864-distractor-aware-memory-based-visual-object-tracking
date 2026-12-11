@@ -4,7 +4,9 @@
     "num_sequences": 21,
     "num_scored_frames": 7225,
     "success_iou": 0.1,
-    "param_budget_M": 224.446898
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 7200,
+    "complete": true
   },
   "experiments": {
     "vot2022_segmentation_tracking": {
@@ -23,15 +25,15 @@
       "status": {
         "DAM4SAM_L": {
           "manifest": "method/trackers/dam4sam_l/tracker.json",
+          "status": "ok",
           "param_count_M": 224.446898,
-          "runtime_s": 380.0,
-          "status": "ok"
+          "runtime_s": 415.5
         },
         "SAM2p1_L": {
           "manifest": "method/trackers/sam21_l/tracker.json",
+          "status": "ok",
           "param_count_M": 224.446898,
-          "runtime_s": 410.4,
-          "status": "ok"
+          "runtime_s": 412.8
         }
       }
     }

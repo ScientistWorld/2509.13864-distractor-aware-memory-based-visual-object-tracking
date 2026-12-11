@@ -1,0 +1,109 @@
+{
+ "DAM4SAM_L_ramgate": {
+  "agility": {
+   "quality": 0.7455308412732317,
+   "accuracy": 0.7429342172045913,
+   "robustness": 1.0
+  },
+  "ball3": {
+   "quality": 0.7513521516360899,
+   "accuracy": 0.7513521516360899,
+   "robustness": 1.0
+  },
+  "basketball": {
+   "quality": 0.8606517427645466,
+   "accuracy": 0.8606517427645466,
+   "robustness": 1.0
+  },
+  "birds2": {
+   "quality": 0.810421100771494,
+   "accuracy": 0.810421100771494,
+   "robustness": 1.0
+  },
+  "bolt1": {
+   "quality": 0.8352538671317494,
+   "accuracy": 0.8352538671317494,
+   "robustness": 1.0
+  },
+  "bubble": {
+   "quality": 0.9523424478871374,
+   "accuracy": 0.9523424478871374,
+   "robustness": 1.0
+  },
+  "dinosaur": {
+   "quality": 0.8765324380157689,
+   "accuracy": 0.8765324380157689,
+   "robustness": 1.0
+  },
+  "fish1": {
+   "quality": 0.8174371471870678,
+   "accuracy": 0.8174371471870678,
+   "robustness": 1.0
+  },
+  "fish2": {
+   "quality": 0.8531370315257116,
+   "accuracy": 0.8531370315257116,
+   "robustness": 1.0
+  },
+  "flamingo1": {
+   "quality": 0.8224601677296285,
+   "accuracy": 0.8226714218629508,
+   "robustness": 0.9992716678805535
+  },
+  "graduate": {
+   "quality": 0.8274692808176435,
+   "accuracy": 0.8274692808176435,
+   "robustness": 1.0
+  },
+  "gymnastics2": {
+   "quality": 0.8280670223931884,
+   "accuracy": 0.8280670223931884,
+   "robustness": 1.0
+  },
+  "iceskater1": {
+   "quality": 0.8538182995796023,
+   "accuracy": 0.8538182995796023,
+   "robustness": 1.0
+  },
+  "matrix": {
+   "quality": 0.7949041212706796,
+   "accuracy": 0.7949041212706796,
+   "robustness": 1.0
+  },
+  "rabbit": {
+   "quality": 0.26010337679084095,
+   "accuracy": 0.617446139683526,
+   "robustness": 0.42038216560509556
+  },
+  "rowing": {
+   "quality": 0.7203972289192354,
+   "accuracy": 0.7203972289192354,
+   "robustness": 1.0
+  },
+  "singer3": {
+   "quality": 0.9112550712310156,
+   "accuracy": 0.9112550712310156,
+   "robustness": 1.0
+  },
+  "soccer1": {
+   "quality": 0.7919188523087588,
+   "accuracy": 0.8126338399213829,
+   "robustness": 0.9819587628865979
+  },
+  "soccer2": {
+   "quality": 0.6997822902489118,
+   "accuracy": 0.7052923870225253,
+   "robustness": 1.0
+  },
+  "wheel": {
+   "quality": 0.6015646469893879,
+   "accuracy": 0.6072998072237878,
+   "robustness": 0.99
+  },
+  "wiper": {
+   "quality": 0.7499680301966601,
+   "accuracy": 0.7551914336324314,
+   "robustness": 0.9911242603550295
+  }
+ }
+}
