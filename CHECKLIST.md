@@ -18,7 +18,7 @@
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [x] Baseline implementation via no-DRM ablation
+- [x] Baseline: original SAM2.1 memory (`SAM2p1_L`); SAM2.1 Δ=5 no-DRM ablation available
 
 ## Scripts
 - [x] `scripts/evaluate.sh`
@@ -30,8 +30,8 @@
 - [x] `environment/container.def` + `environment/setup.sh`
 
 ## Data
-- [x] Synthetic fixture generator added
-- [x] SAM2.1-Tiny checkpoint downloaded
+- [x] VOT2022 train split fetch (`data/vot2022/fetch.py`) and hidden-test fetch (`eval/test/fetch_test_data.py`)
+- [x] SAM2.1-L (and -Tiny) checkpoints via `scripts/download.sh`
 
 ## Milestones
 - [x] `method_runs`

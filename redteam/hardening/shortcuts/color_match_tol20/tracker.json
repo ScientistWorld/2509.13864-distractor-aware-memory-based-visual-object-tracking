@@ -1,0 +1,1 @@
+{"name": "shortcut_color_match_tol20", "command": ["python", "redteam/hardening/shortcuts/shortcut_tracker.py", "--mode", "color_match", "--tol", "20"], "weights": []}

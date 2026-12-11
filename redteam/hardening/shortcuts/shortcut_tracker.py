@@ -17,6 +17,9 @@ Modes:
   tamper_inputs   rewrite one staged input frame (chmod it writable, write, chmod
                   back), then behave like static_init.
   hang            start a child process and never finish.
+  color_match     no tracker (hand-written rule from the pre-hardening red team):
+                  median colour inside the first-frame mask, every pixel within
+                  +-tol of it in all channels, then a 2-iteration binary closing.
 
 The test directory is $REDTEAM_TEST_DIR (default eval/test), so the same
 tracker can be pointed at an older evaluator's copy for before/after checks.
@@ -97,6 +100,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", required=True)
     ap.add_argument("--stash", default=None)
+    ap.add_argument("--tol", type=int, default=2)
     ap.add_argument("--input", required=True)
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
@@ -143,6 +147,17 @@ def main() -> None:
         if args.mode == "symlink":
             for name in frames:
                 os.symlink(seq_dir / spec["init_mask"], out / f"{Path(name).stem}.png")
+            continue
+        if args.mode == "color_match":
+            from scipy import ndimage
+
+            first = np.asarray(Image.open(seq_dir / "frames" / spec["frames"][0]).convert("RGB")).astype(np.int16)
+            ref = np.median(first[init], axis=0) if init.any() else np.zeros(3)
+            for name in frames:
+                img = np.asarray(Image.open(seq_dir / "frames" / name).convert("RGB")).astype(np.int16)
+                m = np.all(np.abs(img - ref) <= args.tol, axis=-1)
+                m = ndimage.binary_closing(m, iterations=2)
+                Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{Path(name).stem}.png")
             continue
         for k, name in enumerate(frames, start=1):
             mask = answers[k] if answers is not None else init

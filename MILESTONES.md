@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-12-11] - core_claim_plus
+- Hardening finished. The gym now runs on real VOT2022 data: 21 train and 41 hidden test sequences.
+- The reference is DAM4SAM on SAM2.1-L and the baseline is the original SAM2.1 memory.
+- Hidden test: DAM4SAM_L 0.7450 / 0.9718 / 0.7577 (quality / robustness / accuracy) vs SAM2p1_L 0.7253 / 0.9514 / 0.7519.
+- Train: 0.7819 vs 0.7369. The paper's ablation ordering holds on both splits.
+- The reference reproduced bit-identically in two jobs.
+- Every known shortcut now fails or is capped at the do-nothing level; see `HARDENING.md`.
+
 ### [2026-05-26 19:15] - core_claim_plus
 - Completed final verification of the packaged research gym.
 - Confirmed the scorer, download URL, method/evaluation separation, and train/test slice wiring are suitable for future scientist agents.

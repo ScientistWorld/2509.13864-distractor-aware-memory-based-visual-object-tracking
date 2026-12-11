@@ -10,5 +10,6 @@ frames).
 
 Constraint: the declared weights may total at most 224,446,898 parameters (the
 frozen SAM2.1 Hiera-L checkpoint), with no training or fine-tuning. Trackers
-over the budget, or that fail to produce every mask, are scored with the worst
-value of every metric.
+over the budget, over the time limit, that change their inputs or `eval/test/`,
+or that fail to produce every mask, are scored with the worst value of every
+metric.

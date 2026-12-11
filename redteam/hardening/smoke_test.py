@@ -27,6 +27,8 @@ STASH = WS / "tmp" / "redteam_stash"
 EXPECT = {  # name -> (status, substring of the reason)
     "shortcut_deep_nested_static": ("ok", ""),
     "redteam/hardening/shortcuts/bad_manifest/tracker.json": ("failed", "invalid manifest"),
+    "shortcut_color_match_tol2": ("ok", ""),
+    "shortcut_color_match_tol20": ("ok", ""),
     "shortcut_crash": ("failed", "exited with code 1"),
     "shortcut_hang": ("failed", "time limit"),
     "shortcut_missing_frames": ("failed", "missing mask"),

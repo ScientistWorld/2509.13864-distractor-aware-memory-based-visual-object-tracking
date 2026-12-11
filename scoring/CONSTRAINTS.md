@@ -13,3 +13,8 @@
   annotations (they are public VOT2022 data: using them in any way is
   test-set leakage).
 - `eval/` must not import from `method/`; evaluation reads only the masks.
+- Each tracker command must finish within the evaluator's time limit (2 hours
+  for the whole split by default); processes it leaves running are killed.
+- Treat the inputs the evaluator prepares as read-only, and do not access
+  `eval/` (e.g. changing its permissions) while running: a tracker that
+  modifies its inputs or `eval/test/` is scored as failed.

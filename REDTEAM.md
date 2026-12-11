@@ -1,3 +1,7 @@
+> **Historical.** This report describes the pre-hardening gym (three synthetic videos, saved-mask
+> submissions). That gym has been replaced by real VOT2022 data and an evaluator that runs trackers
+> itself; see `HARDENING.md` for what changed and the before/after scores.
+
 # REDTEAM: does this gym reward better research?
 
 Gym: DAM4SAM (distractor-aware memory for SAM2.1) on a scaled synthetic suite. There are three

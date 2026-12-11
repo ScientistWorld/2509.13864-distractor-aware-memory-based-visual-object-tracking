@@ -1,22 +1,44 @@
 # Verification Report
 
-## Initial Assessment
-The workspace started at `core_claim_plus`. The claimed milestone is justified: the method code runs the vendored DAM4SAM tracker and its dynamic memory behavior on saved video frames, while evaluation reads only produced mask artifacts and fixed benchmark manifests. The gym is intentionally scaled to a synthetic distractor suite rather than the full DiDi benchmark, and that limitation is documented in the briefing, progress log, and scoring metadata.
+## State
 
-## Issues Found
-- minor: `scoring/reference.json` used gym-specific result keys next to paper Table 13 values without enough explanation, which could make the scaled benchmark look like a direct full-DiDi reproduction.
-- minor: root-level `README.md` and `manifest.json` appear as local device mounts in this environment. The committed versions remain intact, but those local paths cannot be replaced from inside the workspace.
-- minor: the bare login-node Python lacks `numpy`, so `scripts/evaluate*.sh` cannot be rerun outside the packaged environment. `environment/setup.sh` installs the required dependencies, and prior in-container validation passed.
+- **Milestone:** `core_claim_plus`.
+- **Method:** the authors' DAM4SAM code (RAM/DRM memory, anchor detection)
+  runs unchanged on SAM2.1-L.
+- **Baseline:** the original SAM2.1 memory.
+- **Data:** real VOT2022 sequences; the hidden test holds 41 sequences that
+  only `eval/test/` holds.
 
-## Fixes Applied
-- Expanded the `scoring/reference.json` experiment description to explain the relationship between the paper Table 13 values and the scaled synthetic reproduced scores.
-- Verified `python validate.py --compare` passes, the download URL returns HTTP 200, no committed code references `shared/`, `eval/` and `data/` do not import from `method/`, and train/test evaluation scripts target distinct slices with matching method keys.
-- Marked the local device-mounted root files as skip-worktree in the local index so they do not pollute the final git status.
+## Checks performed (final hardening round)
 
-## Final Judgment
-The workspace is ready to serve as a research gym. Improve-mode agents can run the packaged method and compare against saved scores; from-scratch agents can use the method-agnostic problem, data, and evaluation contract without needing DAM4SAM internals. The scoring includes both benefit metrics and constraints, rejects over-budget parameter counts, and measures artifacts produced by methods rather than rerunning the paper implementation inside the evaluator.
+- **Reference reproduces:** the official `scripts/evaluate_test.sh` and
+  `scripts/evaluate_train.sh` reproduce the reference rows bit-identically
+  across two jobs on different nodes.
+- **Paper ordering holds on both splits:** DAM4SAM > SAM2.1 with Δ=5 and no
+  DRM > SAM2.1, and L > Tiny.
+- **Shortcuts:** 13 shortcut or failure trackers were run through the
+  hidden-test evaluator. Each is either failed with worst values or capped at
+  the do-nothing level (0.061 quality). The answer-unlocking shortcut scored
+  1.0 through the previous evaluator and 0 now.
+- **Smoke test:** a CPU smoke test of every safeguard on synthetic data
+  passes (`redteam/hardening/out/smoke_check.txt`).
+- **Answer tampering:** an edited answer file stops the evaluator with exit
+  code 1 and no scores.
+- **Workspace checks:**
+  - `python validate.py` passes;
+  - `eval/` does not import `method/`;
+  - train and test share no code;
+  - no committed code references `shared/`.
 
-- Milestone: core_claim_plus
-- Ready for gym use: yes
-- Confidence: medium
-- Key limitation: scaled synthetic distractor data only, not a direct full-DiDi benchmark reproduction
+## Known limitations
+
+See `HARDENING.md` §3 and §6:
+- trackers can escape the session kill by daemonising;
+- undeclared weights are not detected automatically;
+- the public VOT2022 annotations could be embedded in a method;
+- the absolute average overlap is below the paper's.
+
+## Final judgment
+
+Ready for gym use: yes. Confidence: medium-high. The relative claim and the
+scoring safeguards are verified; the absolute benchmark value is not matched.
