@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "CPU-only follow-up: the pre-hardening colour-matching rule (no tracker; +-2 and +-20 tolerance) through the real hidden-test evaluator, to give HARDENING.md its after-score; then analysis + validate. Final GPU hardening job 80fb186b-5b9 finished: reference reproduced bit-identically, all shortcuts fail or sit at the do-nothing level, unlock-and-read shortcut 1.0 before / 0 after."
+notes: "Hardening complete (see HARDENING.md). Hidden test = 41 real VOT2022 sequences run by eval/test/evaluate.py, which executes every tracker.json under method/. The reference DAM4SAM_L scores 0.7450/0.9718/0.7577 (quality/robustness/accuracy) vs the SAM2p1_L baseline 0.7253/0.9514/0.7519; train 0.7819 vs 0.7369. Reproduced bit-identically in two jobs on different nodes, so run noise is 0. Paper ordering DAM4SAM > SAM2.1 Δ=5 no-DRM > SAM2.1 and L > Tiny holds on both splits. All shortcuts fail with worst values or sit at or below the do-nothing level (static 0.061, colour match 0.009/0.059); unlock-and-read went from 1.0 (old evaluator) to failed. New safeguards: per-tracker time limit + session kill, worst-prefilled incremental score files, copied read-only inputs with change detection, eval/test tamper detection, non-dumpable evaluator. Residual: escaped daemons, undeclared weights, public VOT data. No variant was found that beats the reference on both splits. scripts/run.sh reproduces the reference end to end; validate.py passes."
