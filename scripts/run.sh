@@ -1,26 +1,18 @@
 #!/bin/bash
-# Hardening follow-up (CPU only): the pre-hardening red team's colour-matching
-# rule (no tracker) through the real hidden-test evaluator, at the original
-# tolerance (+-2) and a loose one (+-20); then the analysis and validate.py.
+# Reproduce the gym's reference end to end (runs in the gym container, no internet;
+# needs one GPU and the files fetched by scripts/download.sh).
+#   1. visible train split: every registered tracker (DAM4SAM_L, SAM2p1_L)
+#      -> scoring/scores_train.json (copied to scoring/scores.json)
+#   2. hidden test: every registered tracker -> scoring/scores_test.json
+#   3. python validate.py
+# About 45 min on one H200. The hardening checks (shortcuts, variants, smoke
+# test) live in redteam/hardening/; see HARDENING.md.
 
-set -uo pipefail
-cd /home/user
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-OUT=redteam/hardening/out
-LOG=$OUT/logs
-mkdir -p "$LOG" tmp
-echo "host $(hostname) nproc $(nproc) start $(date)"
-chmod u+rwx eval/test 2>/dev/null || true
-
-if [ ! -s $OUT/scores_test_color_match.json ] || ! grep -q '"complete": true' $OUT/scores_test_color_match.json; then
-    python eval/test/evaluate.py --trackers-root redteam/hardening/shortcuts \
-        --only shortcut_color_match_tol2 --only shortcut_color_match_tol20 --tracker-timeout 3600 \
-        --output $OUT/scores_test_color_match.json --details $OUT/details_test_color_match.json \
-        > $LOG/test_color_match.log 2>&1
-    echo "color match rc=$? $(date)"
-fi
-cat $LOG/test_color_match.log
-python redteam/hardening/analyze.py $OUT > $LOG/analyze.log 2>&1
-head -30 $OUT/RESULTS.md
-python validate.py
+echo "host $(hostname) start $(date)"
+nvidia-smi -L 2>/dev/null || true
+test -s data/downloads/sam2/sam2.1_hiera_large.pt || { echo "missing SAM2.1-L checkpoint: run scripts/download.sh"; exit 1; }
+bash scripts/reproduce.sh
 echo "end $(date)"

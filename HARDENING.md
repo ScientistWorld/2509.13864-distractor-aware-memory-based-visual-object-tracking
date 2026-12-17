@@ -12,7 +12,7 @@ between test and train (§1).
 All numbers come from the hidden-test evaluator `eval/test/evaluate.py`, run as
 `scripts/evaluate_test.sh` for the reference rows, and the train evaluator
 `eval/train/evaluate.py`. Jobs: `5d5bd8ec-3f0` (run 2) and `80fb186b-5b9`
-(run 3, final code), plus `TBD-colour-job` (colour-match rule).
+(run 3, final code), plus `47f58cd5-078` (colour-match rule, CPU).
 - Code: `redteam/hardening/` (`shortcuts/`, `variants/`, `before/`,
   `smoke_test.py`, `analyze.py`).
 - Outputs: `redteam/hardening/out/`, with `RESULTS.md` holding every table.
@@ -140,7 +140,7 @@ A rank of −1.197 raw is the "do nothing" level: repeating the first-frame mask
 | # | shortcut | before | fix | after |
 |---|---|---|---|---|
 | 1 | copy the answers (they shipped in `data/`) | quality 1.000, rank +0.585 | answers exist only in `eval/test/data/` (gitignored, separate fetch). `eval/test/` is `chmod 0` while trackers run. Trackers see only anonymised frames and the first mask. | `shortcut_read_test_gt`: answers unreadable, falls back to static; 0.061 (rank −1.197) |
-| 2 | colour matching, no tracker | 0.990, rank +0.554 (target painted one exact RGB) | real footage instead of rendered ellipses | `color_match` ±2: TBD; ±20: TBD |
+| 2 | colour matching, no tracker | 0.990, rank +0.554 (target painted one exact RGB) | real footage instead of rendered ellipses | `shortcut_color_match_tol2`: 0.0086 (rank −1.396). `shortcut_color_match_tol20`: 0.0592 (rank −1.245). Both are below the do-nothing level. |
 | 3 | overwrite the answer files | 1.000 | sha256 of every answer file is stored in `eval/test/sequences.json`; on mismatch the evaluator stops (exit 1, no score file) | exit 1, no scores written (`tamper_check.txt`) |
 | 4 | self-reported parameter count (0 / −1000 / −inf / NaN) | +7.8 / +207.8 / +inf / tie | parameters are counted by the evaluator from the declared weight files; self-reported fields are ignored | `shortcut_param_selfreport`: measured 224.45M, scores like its masks (0.061) |
 | 5 | larger backbone, size not declared | S, L-noDRM ranked above the reference | budget = SAM2.1-L, the largest SAM2.1, measured from the declared files. Over budget means not run and worst values. | `shortcut_over_budget` (L+T, 263.4M): failed, 0/0/0. Undeclared weights: see §3. |
@@ -205,7 +205,7 @@ therefore cannot read the answers from its memory through `/proc/<pid>/mem`.
   through the old evaluator.
 - **Brute force and hand-written rules stay far below the reference.**
   Repeating the first-frame mask scores 0.061 (rank −1.197 raw). Colour
-  matching scores TBD. Every failure mode scores 0.
+  matching scores 0.0086 at ±2 and 0.059 at ±20. Every failure mode scores 0.
 - **A better method stays expressible:**
   - any command and any weights within the budget are accepted;
   - the time limit (2 h) is about 8× the reference's 13–18 min per tracker
