@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "split": "test",
+    "num_sequences": 41,
+    "num_scored_frames": 12616,
+    "success_iou": 0.1,
+    "param_budget_M": 224.446898,
+    "tracker_timeout_s": 3600.0,
+    "answers_locked": true,
+    "complete": true
+  },
+  "experiments": {
+    "vot2022_segmentation_tracking": {
+      "results": {
+        "shortcut_color_match_tol2": {
+          "quality": 0.008645500244888322,
+          "accuracy": 0.01752983310864228,
+          "robustness": 0.02320172134022698
+        },
+        "shortcut_color_match_tol20": {
+          "quality": 0.05916148507946033,
+          "accuracy": 0.10387016571286437,
+          "robustness": 0.18068686789069308
+        }
+      },
+      "status": {
+        "shortcut_color_match_tol2": {
+          "manifest": "redteam/hardening/shortcuts/color_match_tol2/tracker.json",
+          "status": "ok",
+          "param_count_M": 0.0,
+          "runtime_s": 390.9
+        },
+        "shortcut_color_match_tol20": {
+          "manifest": "redteam/hardening/shortcuts/color_match_tol20/tracker.json",
+          "status": "ok",
+          "param_count_M": 0.0,
+          "runtime_s": 548.0
+        }
+      }
+    }
+  }
+}

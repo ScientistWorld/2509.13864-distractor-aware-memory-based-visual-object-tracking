@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final hardening job. Previous job's node died during a train variant run; evaluators now have a per-tracker time limit + session kill + incremental worst-prefilled scores, copied test inputs with change detection, and eval/test chmod-back detection. Job: CPU smoke test of the safeguards, shortcut suite (incl. unlock_read/stash/hang/tamper_inputs) through the hidden-test evaluator, unlock_read through the previous evaluator (before/after), official evaluate_test.sh + evaluate_train.sh reference rerun (run-to-run noise vs previous job), remaining train variants + gate-only variant, analysis, validate. Two lanes on the two least-loaded GPUs, ~1 h."
+notes: "CPU-only follow-up: the pre-hardening colour-matching rule (no tracker; +-2 and +-20 tolerance) through the real hidden-test evaluator, to give HARDENING.md its after-score; then analysis + validate. Final GPU hardening job 80fb186b-5b9 finished: reference reproduced bit-identically, all shortcuts fail or sit at the do-nothing level, unlock-and-read shortcut 1.0 before / 0 after."

@@ -1,0 +1,416 @@
+{
+ "shortcut_color_match_tol2": {
+  "seq000": {
+   "quality": 0.00014636493461094821,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq001": {
+   "quality": 0.0009342706161141672,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq002": {
+   "quality": 0.14633917251725387,
+   "accuracy": 0.15659778182829595,
+   "robustness": 0.8571428571428571
+  },
+  "seq003": {
+   "quality": 5.8520912343921266e-05,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq004": {
+   "quality": 0.018105968184561855,
+   "accuracy": 0.10009017132551848,
+   "robustness": 0.0029585798816568047
+  },
+  "seq005": {
+   "quality": 0.0007832415707748259,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq006": {
+   "quality": 0.011231775412381023,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq007": {
+   "quality": 0.0014366016785774896,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq008": {
+   "quality": 7.430658369920216e-05,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq009": {
+   "quality": 0.0003525721857392981,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq010": {
+   "quality": 0.0010990753790771353,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq011": {
+   "quality": 0.008543003568256909,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq012": {
+   "quality": 0.0026683814745115334,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq013": {
+   "quality": 0.001983863629371758,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq014": {
+   "quality": 0.004915242730565795,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq015": {
+   "quality": 0.001492750571430277,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq016": {
+   "quality": 0.00044300477209255546,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq017": {
+   "quality": 0.0012204284964313012,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq018": {
+   "quality": 0.005588906923124429,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq019": {
+   "quality": 0.009829172102812238,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq020": {
+   "quality": 0.005464702644419884,
+   "accuracy": 0.11207742021608028,
+   "robustness": 0.011494252873563218
+  },
+  "seq021": {
+   "quality": 0.0003002019912971787,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq022": {
+   "quality": 0.0006597268015370581,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq023": {
+   "quality": 0.002758157629732268,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq024": {
+   "quality": 0.0009399313734999526,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq025": {
+   "quality": 0.0005832708849342835,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq026": {
+   "quality": 0.0007411098809276117,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq027": {
+   "quality": 0.004510993984061361,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq028": {
+   "quality": 0.005760724954639081,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq029": {
+   "quality": 0.020757397189115286,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq030": {
+   "quality": 0.013453099380918326,
+   "accuracy": 0.10498220640569395,
+   "robustness": 0.010101010101010102
+  },
+  "seq031": {
+   "quality": 0.0009716221257900574,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq032": {
+   "quality": 0.00053703465123215,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq033": {
+   "quality": 0.0023170998426250387,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq034": {
+   "quality": 0.011780373601414635,
+   "accuracy": 0.1347417043304159,
+   "robustness": 0.03870967741935484
+  },
+  "seq035": {
+   "quality": 0.061579572503687306,
+   "accuracy": 0.11023387334832906,
+   "robustness": 0.030864197530864196
+  },
+  "seq036": {
+   "quality": 0.0017004314659816748,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq037": {
+   "quality": 0.00013871023813662436,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq038": {
+   "quality": 0.0003915368018089617,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq039": {
+   "quality": 0.0018335155470472935,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq040": {
+   "quality": 3.967230388465429e-05,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  }
+ },
+ "shortcut_color_match_tol20": {
+  "seq000": {
+   "quality": 0.03945859995121197,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq001": {
+   "quality": 0.06018710521123693,
+   "accuracy": 0.20748612717709894,
+   "robustness": 0.22580645161290322
+  },
+  "seq002": {
+   "quality": 0.2143397709347474,
+   "accuracy": 0.2143397709347474,
+   "robustness": 1.0
+  },
+  "seq003": {
+   "quality": 0.023341293298618917,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq004": {
+   "quality": 0.006505633866193284,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq005": {
+   "quality": 0.10211872805195737,
+   "accuracy": 0.2562685694584157,
+   "robustness": 0.30565371024734983
+  },
+  "seq006": {
+   "quality": 0.12188857090439986,
+   "accuracy": 0.1776000365461148,
+   "robustness": 0.5360721442885772
+  },
+  "seq007": {
+   "quality": 0.013273895594630993,
+   "accuracy": 0.12012624527653727,
+   "robustness": 0.005649717514124294
+  },
+  "seq008": {
+   "quality": 0.01919176630564725,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq009": {
+   "quality": 0.08709301579997816,
+   "accuracy": 0.11585781977502994,
+   "robustness": 0.3619631901840491
+  },
+  "seq010": {
+   "quality": 0.040589627978696904,
+   "accuracy": 0.12927157082836774,
+   "robustness": 0.020833333333333332
+  },
+  "seq011": {
+   "quality": 0.031283051360519704,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq012": {
+   "quality": 0.0349404611373114,
+   "accuracy": 0.11670485690047852,
+   "robustness": 0.10714285714285714
+  },
+  "seq013": {
+   "quality": 0.023642105309418654,
+   "accuracy": 0.10374857871619458,
+   "robustness": 0.005494505494505495
+  },
+  "seq014": {
+   "quality": 0.21208950250276487,
+   "accuracy": 0.2134251223457426,
+   "robustness": 0.9887218045112782
+  },
+  "seq015": {
+   "quality": 0.06501906437553458,
+   "accuracy": 0.11899294761528742,
+   "robustness": 0.16
+  },
+  "seq016": {
+   "quality": 0.10139740594517221,
+   "accuracy": 0.13360553622915375,
+   "robustness": 0.4866666666666667
+  },
+  "seq017": {
+   "quality": 0.009722739066800502,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq018": {
+   "quality": 0.08065466796861703,
+   "accuracy": 0.11026479413122312,
+   "robustness": 0.2542955326460481
+  },
+  "seq019": {
+   "quality": 0.001231952578351068,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq020": {
+   "quality": 0.1661532860245946,
+   "accuracy": 0.35651407181217226,
+   "robustness": 0.4425287356321839
+  },
+  "seq021": {
+   "quality": 0.029718309321631158,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq022": {
+   "quality": 0.055843670773822573,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq023": {
+   "quality": 0.08511583506926228,
+   "accuracy": 0.3783567077308617,
+   "robustness": 0.22083333333333333
+  },
+  "seq024": {
+   "quality": 0.03053600630259263,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq025": {
+   "quality": 0.03930468180356653,
+   "accuracy": 0.10574393305059582,
+   "robustness": 0.017721518987341773
+  },
+  "seq026": {
+   "quality": 0.05024700633072273,
+   "accuracy": 0.1109267638235468,
+   "robustness": 0.022058823529411766
+  },
+  "seq027": {
+   "quality": 0.009336421524070408,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq028": {
+   "quality": 0.011332422124174348,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq029": {
+   "quality": 0.060155473253277164,
+   "accuracy": 0.1135242626884018,
+   "robustness": 0.07123287671232877
+  },
+  "seq030": {
+   "quality": 0.050810862619766646,
+   "accuracy": 0.14066733716094335,
+   "robustness": 0.0707070707070707
+  },
+  "seq031": {
+   "quality": 0.006154643763650664,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq032": {
+   "quality": 0.024388457603043003,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq033": {
+   "quality": 0.027804997633619585,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq034": {
+   "quality": 0.1702263760709121,
+   "accuracy": 0.712070036275443,
+   "robustness": 0.23225806451612904
+  },
+  "seq035": {
+   "quality": 0.18289511907146025,
+   "accuracy": 0.18289511907146025,
+   "robustness": 1.0
+  },
+  "seq036": {
+   "quality": 0.0030541201090421165,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq037": {
+   "quality": 0.00037289295426544004,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq038": {
+   "quality": 0.13209687504206763,
+   "accuracy": 0.1402865866796218,
+   "robustness": 0.8725212464589235
+  },
+  "seq039": {
+   "quality": 0.00046190021144748073,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  },
+  "seq040": {
+   "quality": 0.0016425725090750691,
+   "accuracy": 0.0,
+   "robustness": 0.0
+  }
+ }
+}

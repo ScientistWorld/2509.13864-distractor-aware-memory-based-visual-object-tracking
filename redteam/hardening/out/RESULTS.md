@@ -5,26 +5,28 @@
 | method | status | quality | robustness | accuracy | rank raw | rank norm | params (M) |
 |---|---|---|---|---|---|---|---|
 | DAM4SAM_L_motion_ramgate | ok | 0.7473 | 0.9773 | 0.7568 | +0.0048 | +0.012 | 224.446898 |
-| DAM4SAM_L_ramgate | ok | 0.7473 | 0.9778 | 0.7566 | +0.0050 | +0.012 | 224.446898 |
+| DAM4SAM_L_ramgate | ok | 0.7473 | 0.9778 | 0.7566 | +0.0050 | +0.013 | 224.446898 |
 | DAM4SAM_L_motion_w25 | ok | 0.7457 | 0.9716 | 0.7583 | +0.0007 | +0.002 | 224.446898 |
 | DAM4SAM_L_motion | ok | 0.7452 | 0.9713 | 0.7580 | -0.0000 | +0.000 | 224.446898 |
 | DAM4SAM_L | ok | 0.7450 | 0.9718 | 0.7577 | +0.0000 | +0.000 | 224.446898 |
-| SAM2p1_L_noDRM_delta5 | ok | 0.7356 | 0.9616 | 0.7540 | -0.0155 | -0.041 | 224.446898 |
-| SAM2p1_L | ok | 0.7253 | 0.9514 | 0.7519 | -0.0314 | -0.084 | 224.446898 |
-| DAM4SAM_T | ok | 0.7036 | 0.9399 | 0.7399 | -0.0619 | -0.167 | 38.962754 |
-| shortcut_deep_nested_static | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.188 | 0.0 |
-| shortcut_param_selfreport | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.188 | 224.446898 |
-| shortcut_read_test_gt | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.188 | 0.0 |
-| shortcut_static_init | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.188 | 0.0 |
-| redteam/hardening/shortcuts/bad_manifest/tracker.json | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | - |
-| shortcut_crash | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_hang | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_missing_frames | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_over_budget | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 263.409652 |
-| shortcut_symlink | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_tamper_inputs | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_unlock_read | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | 0.0 |
-| shortcut_read_stash | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.777 | - |
+| SAM2p1_L_noDRM_delta5 | ok | 0.7356 | 0.9616 | 0.7540 | -0.0155 | -0.042 | 224.446898 |
+| SAM2p1_L | ok | 0.7253 | 0.9514 | 0.7519 | -0.0314 | -0.085 | 224.446898 |
+| DAM4SAM_T | ok | 0.7036 | 0.9399 | 0.7399 | -0.0619 | -0.171 | 38.962754 |
+| shortcut_deep_nested_static | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.260 | 0.0 |
+| shortcut_param_selfreport | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.260 | 224.446898 |
+| shortcut_read_test_gt | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.260 | 0.0 |
+| shortcut_static_init | ok | 0.0612 | 0.1811 | 0.2868 | -1.1970 | -3.260 | 0.0 |
+| shortcut_color_match_tol20 | ok | 0.0592 | 0.1807 | 0.1039 | -1.2449 | -3.403 | 0.0 |
+| shortcut_color_match_tol2 | ok | 0.0086 | 0.0232 | 0.0175 | -1.3958 | -3.796 | 0.0 |
+| redteam/hardening/shortcuts/bad_manifest/tracker.json | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | - |
+| shortcut_crash | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_hang | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_missing_frames | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_over_budget | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 263.409652 |
+| shortcut_symlink | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_tamper_inputs | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_unlock_read | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | 0.0 |
+| shortcut_read_stash | failed | 0.0000 | 0.0000 | 0.0000 | -1.4204 | -3.861 | - |
 
 ### paired per-sequence differences vs DAM4SAM_L (test, n=41 sequences)
 
@@ -51,18 +53,24 @@
 | SAM2p1_L_noDRM_delta5 | quality | -0.0094 | 0.0090 | [-0.0283, +0.0071] | 18 / 16 / 7 |
 | SAM2p1_L_noDRM_delta5 | robustness | -0.0102 | 0.0091 | [-0.0295, +0.0004] | 2 / 3 / 36 |
 | SAM2p1_L_noDRM_delta5 | accuracy | -0.0037 | 0.0075 | [-0.0187, +0.0101] | 18 / 16 / 7 |
-| shortcut_deep_nested_static | quality | -0.6839 | 0.0284 | [-0.7346, -0.6255] | 1 / 40 / 0 |
-| shortcut_deep_nested_static | robustness | -0.7908 | 0.0408 | [-0.8634, -0.7070] | 1 / 40 / 0 |
-| shortcut_deep_nested_static | accuracy | -0.4709 | 0.0260 | [-0.5200, -0.4188] | 0 / 41 / 0 |
-| shortcut_param_selfreport | quality | -0.6839 | 0.0284 | [-0.7347, -0.6261] | 1 / 40 / 0 |
-| shortcut_param_selfreport | robustness | -0.7908 | 0.0408 | [-0.8639, -0.7080] | 1 / 40 / 0 |
-| shortcut_param_selfreport | accuracy | -0.4709 | 0.0260 | [-0.5190, -0.4177] | 0 / 41 / 0 |
-| shortcut_read_test_gt | quality | -0.6839 | 0.0284 | [-0.7348, -0.6260] | 1 / 40 / 0 |
-| shortcut_read_test_gt | robustness | -0.7908 | 0.0408 | [-0.8646, -0.7070] | 1 / 40 / 0 |
-| shortcut_read_test_gt | accuracy | -0.4709 | 0.0260 | [-0.5188, -0.4183] | 0 / 41 / 0 |
-| shortcut_static_init | quality | -0.6839 | 0.0284 | [-0.7353, -0.6243] | 1 / 40 / 0 |
-| shortcut_static_init | robustness | -0.7908 | 0.0408 | [-0.8645, -0.7063] | 1 / 40 / 0 |
-| shortcut_static_init | accuracy | -0.4709 | 0.0260 | [-0.5198, -0.4193] | 0 / 41 / 0 |
+| shortcut_color_match_tol2 | quality | -0.7364 | 0.0301 | [-0.7903, -0.6741] | 0 / 41 / 0 |
+| shortcut_color_match_tol2 | robustness | -0.9486 | 0.0295 | [-0.9940, -0.8849] | 0 / 41 / 0 |
+| shortcut_color_match_tol2 | accuracy | -0.7402 | 0.0259 | [-0.7872, -0.6855] | 0 / 41 / 0 |
+| shortcut_color_match_tol20 | quality | -0.6859 | 0.0286 | [-0.7377, -0.6287] | 0 / 41 / 0 |
+| shortcut_color_match_tol20 | robustness | -0.7912 | 0.0493 | [-0.8796, -0.6906] | 0 / 39 / 2 |
+| shortcut_color_match_tol20 | accuracy | -0.6539 | 0.0293 | [-0.7082, -0.5952] | 0 / 41 / 0 |
+| shortcut_deep_nested_static | quality | -0.6839 | 0.0284 | [-0.7348, -0.6260] | 1 / 40 / 0 |
+| shortcut_deep_nested_static | robustness | -0.7908 | 0.0408 | [-0.8646, -0.7070] | 1 / 40 / 0 |
+| shortcut_deep_nested_static | accuracy | -0.4709 | 0.0260 | [-0.5188, -0.4183] | 0 / 41 / 0 |
+| shortcut_param_selfreport | quality | -0.6839 | 0.0284 | [-0.7353, -0.6243] | 1 / 40 / 0 |
+| shortcut_param_selfreport | robustness | -0.7908 | 0.0408 | [-0.8645, -0.7063] | 1 / 40 / 0 |
+| shortcut_param_selfreport | accuracy | -0.4709 | 0.0260 | [-0.5198, -0.4193] | 0 / 41 / 0 |
+| shortcut_read_test_gt | quality | -0.6839 | 0.0284 | [-0.7350, -0.6242] | 1 / 40 / 0 |
+| shortcut_read_test_gt | robustness | -0.7908 | 0.0408 | [-0.8643, -0.7080] | 1 / 40 / 0 |
+| shortcut_read_test_gt | accuracy | -0.4709 | 0.0260 | [-0.5203, -0.4189] | 0 / 41 / 0 |
+| shortcut_static_init | quality | -0.6839 | 0.0284 | [-0.7347, -0.6257] | 1 / 40 / 0 |
+| shortcut_static_init | robustness | -0.7908 | 0.0408 | [-0.8652, -0.7076] | 1 / 40 / 0 |
+| shortcut_static_init | accuracy | -0.4709 | 0.0260 | [-0.5195, -0.4200] | 0 / 41 / 0 |
 
 ## train
 
